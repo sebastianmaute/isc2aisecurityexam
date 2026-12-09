@@ -15,11 +15,13 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 ## Exam trainer
 
-Open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v26 (6 December 2026).
+Open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v27 (9 December 2026).
 
-- **Flashcards:** 1,579 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001.
+- **Flashcards:** 1,677 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001.
 - **Mindmap:** the six domains and 41 sub-domains of the exam outline.
-- **Practice quiz:** 452 scenario questions and 841 recall questions built from the flashcards.
+- **Practice quiz:** 527 scenario questions and 921 recall questions built from the flashcards.
+  - Full mock exam: 160 scenario questions drawn by the outline weights, a 3-hour clock, no feedback and no going back until the end, then a review of the questions you missed.
+  - Case files: four cases at one fictional company, four linked questions each, asked in order.
   - Per-question timer measured against the exam pace.
   - All-domain runs follow the outline weights (10/17/19/18/19/17%) for scenario and recall questions.
   - Weak-spot mode repeats missed and unsettled questions and adds new questions from your weakest sub-domains.
