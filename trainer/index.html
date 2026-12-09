@@ -50,6 +50,7 @@ button.primary{background:var(--accent);color:var(--accent-ink);border-color:var
 .muted{color:var(--muted)}
 /* Flashcards */
 .fc{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+.fc>*{min-width:0}
 .rail{display:flex;flex-direction:column;gap:6px;min-width:0}
 .chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 10px;cursor:pointer;font:500 14px var(--f-body);color:var(--fg)}
 .chip .sw{width:10px;height:10px;border-radius:2px;flex:none}
@@ -80,6 +81,12 @@ button.primary{background:var(--accent);color:var(--accent-ink);border-color:var
 .again{border-color:var(--warn);color:var(--warn)}
 .got{border-color:var(--good);color:var(--good)}
 .keys{font:12px var(--f-mono);color:var(--muted)}
+.brand .ver{display:inline-block;font:600 11px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:middle}
+.prog.auto i{background:var(--accent);width:0}
+#autoBtn[aria-pressed="true"],#speakBtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select#autoPace,select#ttsVoice,select#ttsRate{font:500 14px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 8px;max-width:100%}
+select#ttsVoice{flex:1 1 220px;min-width:0}
+.ttsrow{align-items:center}.ttsrow .lab{font:12px var(--f-mono);color:var(--muted)}
 .done{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:12px}
 /* Mindmap */
 .mmbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -208,7 +215,7 @@ ol.mm small{display:block;font:12px var(--f-mono);color:var(--muted)}
 </style>
 
 <header><div class="wrap bar">
-  <div class="brand"><b>AI Security Exam Trainer</b><span>ISC2 AI Security Pilot · OWASP · MITRE ATLAS · NIST · CSA</span></div>
+  <div class="brand"><b>AI Security Exam Trainer <span class="ver" title="Trainer version and release date">v30 · 9 Dec 2026</span></b><span>ISC2 AI Security Pilot · OWASP · MITRE ATLAS · NIST · CSA</span></div>
   <nav class="tabs" aria-label="Views">
     <a href="#cards" id="tab-cards">Flashcards</a>
     <a href="#map" id="tab-map">Mindmap</a>
@@ -250,6 +257,7 @@ ol.mm small{display:block;font:12px var(--f-mono);color:var(--muted)}
         <div class="meta"><span id="pos"></span><span id="known"></span></div>
         <div class="prog"><i id="bar"></i></div>
         <div id="cardHost"></div>
+        <div class="prog auto" id="autoProg" hidden aria-hidden="true"><i id="autoBar"></i></div>
         <div class="ctrl" id="ctrl">
           <button id="prev" type="button">← Prev</button>
           <button id="flipBtn" type="button" class="primary">Flip</button>
@@ -261,8 +269,16 @@ ol.mm small{display:block;font:12px var(--f-mono);color:var(--muted)}
           <button id="shuffle" type="button">Shuffle</button>
           <button id="unknownOnly" type="button" aria-pressed="false">Unknown only</button>
           <button id="reset" type="button">Reset progress</button>
+          <button id="autoBtn" type="button" aria-pressed="false" title="Show each question, flip to the answer, then move on by itself">Auto-play</button>
+          <select id="autoPace" aria-label="Auto-play pace"><option value="fast">Fast · 4 s + 4 s</option><option value="normal" selected>Normal · 8 s + 6 s</option><option value="slow">Slow · 12 s + 10 s</option></select>
           <span class="sp"></span>
-          <span class="keys">Space flip · ← → move · 1 again · 2 got it</span>
+          <span class="keys">Space flip · ← → move · 1 again · 2 got it · A auto-play · R read aloud</span>
+        </div>
+        <div class="ctrl ttsrow" id="ttsRow" hidden>
+          <button id="speakBtn" type="button" aria-pressed="false" title="Read the question and, after flipping, the answer with your device's built-in voice">Read aloud</button>
+          <span class="lab">Voice</span><select id="ttsVoice" aria-label="Voice"></select>
+          <span class="lab">Speed</span><select id="ttsRate" aria-label="Speech speed"><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+          <span class="keys" id="ttsNote">Uses your browser's voices; quality varies by device. The card flips when the question has been read; with auto-play the next card follows the answer, and the pace menu is not used.</span>
         </div>
       </div>
     </div>
@@ -606,8 +622,93 @@ function render(){
       </div>
     </div></div>`;
   $("card").onclick=flip;
+  autoSchedule();
 }
-function flip(){const el=$("card"); if(el) el.classList.toggle("flip")}
+function flip(){const el=$("card"); if(el) el.classList.toggle("flip"); autoSchedule()}
+/* Auto-play: the question shows for the first interval, the card flips, the answer shows for the second interval, then the next card follows.
+   It never marks cards known or unknown. It pauses while the page is hidden or another tab of the trainer is open, and restarts its timer after any manual step. */
+const PACES={fast:[4,4],normal:[8,6],slow:[12,10]};
+let auto=false, autoT=null, pace="normal";
+try{const p=localStorage.getItem("aisec-autopace"); if(PACES[p]) pace=p}catch(e){}
+function autoStop(){clearTimeout(autoT); autoT=null; const b=$("autoBar"); if(b){b.style.transition="none"; b.style.width="0"}}
+function autoRun(ms){
+  const b=$("autoBar");
+  if(b){b.style.transition="none"; b.style.width="0"; void b.offsetWidth; b.style.transition="width "+ms+"ms linear"; b.style.width="100%"}
+  autoT=setTimeout(()=>{const c=$("card"); if(!c) return; if(!c.classList.contains("flip")){c.classList.add("flip"); autoSchedule()} else move(1)},ms);
+}
+function autoSchedule(){
+  autoStop();
+  const hidden=$("view-cards").hidden||document.hidden;
+  if(hidden||!order.length){sayStop(); return}
+  const el=$("card"); if(!el){sayStop(); return}
+  const back=el.classList.contains("flip");
+  if(speak&&SS){
+    const c=CARDS.find(x=>x.id===order[idx]); if(!c){sayStop(); return}
+    say(spokenText(back?c.a:c.q),()=>{
+      const cur=$("card"); if(!cur||!speak) return;
+      if(!back){cur.classList.add("flip"); autoSchedule()}   /* flip in sync with the end of the question */
+      else if(auto){autoT=setTimeout(()=>move(1),400)}     /* next card right after the answer */
+    });
+    return;
+  }
+  sayStop();
+  if(!auto) return;
+  autoRun(PACES[pace][back?1:0]*1000);
+}
+/* Read aloud: uses the browser's built-in speech synthesis (Web Speech API); no audio leaves the device and nothing is sent to a service by this page.
+   The card flips the moment the question has been read, and the answer is read next. With auto-play on, the next card follows as soon as the answer has been read
+   (the pace setting applies only without read-aloud).
+   Text is cleaned for speaking: source lines removed, lists read as sentences, framework IDs spelled out. */
+const SS=("speechSynthesis" in window&&"SpeechSynthesisUtterance" in window)?window.speechSynthesis:null;
+let speak=false, sayGen=0, ttsVoice="", ttsRate=1;
+try{ttsVoice=localStorage.getItem("aisec-ttsvoice")||""; const r=parseFloat(localStorage.getItem("aisec-ttsrate")); if([1,1.25,1.5].includes(r)) ttsRate=r}catch(e){}
+function spokenText(html){
+  let t=String(html).replace(/<p class="small">[\s\S]*?<\/p>/g," ").replace(/<\/(li|p|h\d)>/g,". ").replace(/<br\s*\/?>/g,". ").replace(/<[^>]+>/g," ");
+  const d=document.createElement("textarea"); d.innerHTML=t; t=d.value;
+  const sp=x=>x.split("").join(" ");
+  t=t.replace(/\bAML\.([TMA])(A?)(\d{4})(?:\.(\d{3}))?/g,(m,k,a,n,sub)=>"A M L "+({T:a?"tactic":"technique",M:"mitigation",A:"tactic"}[k])+" "+sp(n)+(sub?" point "+sp(sub):""))
+     .replace(/\bLLM(\d{2}):(\d{4})/g,(m,n,y)=>"L L M "+sp(n)+", "+y+" list")
+     .replace(/\b(LLM|ASI|NHI)(\d{1,2})\b/g,(m,k,n)=>sp(k)+" "+sp(n))
+     .replace(/10\^(\d+)/g,"10 to the power of $1").replace(/→/g,", then ").replace(/[·•|]/g,", ")
+     .replace(/\be\.g\.\s*/gi,"for example ").replace(/\bi\.e\.\s*/gi,"that is ").replace(/\bvs\.?\s/gi,"versus ").replace(/&/g," and ")
+     .replace(/\s*\.\s*\./g,".").replace(/\s+/g," ").trim();
+  return t;
+}
+function chunks(t){const out=[];let cur="";t.split(/(?<=[.!?;:])\s+/).forEach(p=>{if((cur+" "+p).length>180&&cur){out.push(cur);cur=p}else cur=cur?cur+" "+p:p});if(cur)out.push(cur);return out}
+function sayStop(){sayGen++; if(SS) SS.cancel()}
+function say(text,onEnd){
+  const g=++sayGen; if(!SS){onEnd&&onEnd();return}
+  SS.cancel(); const parts=chunks(text); let i=0;
+  const voice=SS.getVoices().find(v=>v.voiceURI===ttsVoice);
+  const next=()=>{
+    if(g!==sayGen) return;
+    if(i>=parts.length){onEnd&&onEnd();return}
+    const part=parts[i++], u=new SpeechSynthesisUtterance(part);
+    if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-GB";
+    u.rate=ttsRate; let done=false;
+    const fin=()=>{if(done)return;done=true;clearTimeout(guard);next()};
+    /* some browsers drop the end event: continue after a generous estimate */
+    const guard=setTimeout(fin,(part.length/(11*ttsRate)+4)*1000);
+    u.onend=fin; u.onerror=fin; SS.speak(u);
+  };
+  next();
+}
+function fillVoices(){
+  if(!SS) return; const sel=$("ttsVoice"); if(!sel) return;
+  const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(b.localService-a.localService)||a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name));
+  sel.innerHTML='<option value="">Default English voice</option>'+vs.map(v=>`<option value="${v.voiceURI.replace(/"/g,"&quot;")}">${v.name.replace(/</g,"&lt;")} (${v.lang})</option>`).join("");
+  if(vs.some(v=>v.voiceURI===ttsVoice)) sel.value=ttsVoice;
+}
+function speakToggle(){
+  if(!SS) return; speak=!speak; const b=$("speakBtn");
+  b.setAttribute("aria-pressed",speak); b.textContent=speak?"Stop reading aloud":"Read aloud";
+  if(!speak) sayStop(); autoSchedule();
+}
+function autoToggle(){
+  auto=!auto; const btn=$("autoBtn");
+  btn.setAttribute("aria-pressed",auto); btn.textContent=auto?"Pause auto-play":"Auto-play";
+  $("autoProg").hidden=!auto; autoSchedule();
+}
 function move(n){if(!order.length)return; idx=(idx+n+order.length)%order.length; render()}
 function mark(isKnown){
   if(!order.length)return;
@@ -618,6 +719,17 @@ function mark(isKnown){
   else {buildRail(); move(1);}
 }
 $("flipBtn").onclick=flip; $("prev").onclick=()=>move(-1);
+$("autoBtn").onclick=autoToggle;
+if(SS){
+  $("ttsRow").hidden=false; fillVoices(); if(typeof SS.addEventListener==="function") SS.addEventListener("voiceschanged",fillVoices); else SS.onvoiceschanged=fillVoices;
+  $("speakBtn").onclick=speakToggle;
+  $("ttsVoice").onchange=e=>{ttsVoice=e.target.value; try{localStorage.setItem("aisec-ttsvoice",ttsVoice)}catch(err){} autoSchedule()};
+  $("ttsRate").value=String(ttsRate); if(!$("ttsRate").value) $("ttsRate").value="1";
+  $("ttsRate").onchange=e=>{ttsRate=parseFloat(e.target.value)||1; try{localStorage.setItem("aisec-ttsrate",ttsRate)}catch(err){} autoSchedule()};
+}
+$("autoPace").value=pace;
+$("autoPace").onchange=e=>{pace=e.target.value; try{localStorage.setItem("aisec-autopace",pace)}catch(err){} autoSchedule()};
+document.addEventListener("visibilitychange",autoSchedule);
 $("again").onclick=()=>mark(false); $("got").onclick=()=>mark(true);
 $("shuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]} idx=0; render()};
 $("unknownOnly").onclick=e=>{unknownOnly=!unknownOnly; e.currentTarget.setAttribute("aria-pressed",unknownOnly); e.currentTarget.classList.toggle("primary",unknownOnly); rebuild(false)};
@@ -634,6 +746,8 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft")move(-1);
   else if(e.key==="1")mark(false);
   else if(e.key==="2")mark(true);
+  else if((e.key==="a"||e.key==="A")&&!e.target.closest("select"))autoToggle();
+  else if((e.key==="r"||e.key==="R")&&!e.target.closest("select"))speakToggle();
 });
 
 /* ---------- Mindmap ---------- */
@@ -1321,6 +1435,7 @@ function route(){
   if(v==="map"&&!mapDrawn){mapDrawn=true; drawMap()}
 }
 window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",()=>autoSchedule());
 rebuild(false); route();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{if(mapDrawn)drawMap()});
 </script>
