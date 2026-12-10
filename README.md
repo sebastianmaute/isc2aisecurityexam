@@ -8,16 +8,16 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 | Folder | What it holds |
 |---|---|
-| `trainer/` | `index.html`: the exam trainer, one self-contained page |
+| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,354 Ogg clips, one per question and answer side, in one folder per deck) |
 | `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
 | `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
 | `LICENSE` | EUPL-1.2 |
 
 ## Exam trainer
 
-Open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v30 (9 December 2026), shown next to the title.
+Open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v32 (10 December 2026), shown next to the title.
 
-- **Flashcards:** 1,677 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service.
+- **Flashcards:** 1,677 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
 - **Mindmap:** the six domains and 41 sub-domains of the exam outline.
 - **Practice quiz:** 527 scenario questions and 921 recall questions built from the flashcards.
   - Full mock exam: 160 scenario questions drawn by the outline weights, a 3-hour clock, no feedback and no going back until the end, then a review of the questions you missed.
