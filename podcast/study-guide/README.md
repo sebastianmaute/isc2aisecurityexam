@@ -22,8 +22,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 1.2 | Generative AI and modern architectures | about 49 min |
 | 1.3 | AI limitations and performance | about 30 min |
 | 1.4 | Data management and privacy in AI | about 33 min |
+| 1.5 | AI security fundamentals and threats | about 27 min |
 
-The other 37 sub-domains are not done yet.
+The other 36 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
