@@ -39,8 +39,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 3.5 | AI model lifecycle and security governance | about 37 min |
 | 3.6 | Model confidentiality, integrity and availability | about 31 min |
 | 3.7 | AI data and model supply chain risks | about 19 min |
+| 4.1 | AI architecture and secure design principles | about 34 min |
 
-The other 20 sub-domains are not done yet.
+The other 19 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
