@@ -17,18 +17,18 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 
 | Sub-domain | Episode | Length |
 |---|---|---|
-| 1.1 | AI concepts and security fundamentals | about 33 min |
+| 1.1 | AI concepts and security fundamentals | about 31 min |
 
 The other 40 sub-domains are not done yet.
 
-Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example, common traps and what the exam tends to ask), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
+Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
 ## Making an episode
 
 Needs Python 3, ffmpeg, and [VoiceStudio](https://voicestudio.sh) running locally with the two saved voices "AI Security Narrator (male, British) v2" and "(female, British) v2". The voice IDs are set in `tools/render.py`.
 
 1. Extract the source lessons: `python -I tools/extract.py <guide.html> 1.2 notes.md`
-2. Write `scripts/<id>-<title>.md` from the notes. Write for listening: expand acronyms the first time they appear, say numbers in words, and turn lists into sentences. Each `##` heading starts a section, is spoken as a title, and switches the voice; a heading named "Recap" is not spoken. Text after a line with `---` is not read.
+2. Write `scripts/<id>-<title>.md` from the notes. Make no claims about the exam itself (what it asks, expects or rewards, or what the best answer is): nobody outside ISC2 knows its items. Write for listening: expand acronyms the first time they appear, say numbers in words, and turn lists into sentences. Each `##` heading starts a section, is spoken as a title, and switches the voice; a heading named "Recap" is not spoken. Text after a line with `---` is not read.
 3. Render: `python -I tools/render.py scripts/<id>-<title>.md "Study guide <id> <title>.mp3" <work folder>`. Clips are cached in the work folder by voice and text, so after an edit only the changed paragraphs are rendered again.
 
 ## Accuracy

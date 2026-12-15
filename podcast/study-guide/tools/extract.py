@@ -1,8 +1,9 @@
 """Extract one sub-domain's lessons from the study guide HTML as plain Markdown notes,
 the source material for writing an episode script.
 Usage: python -I extract.py GUIDE.html SUBDOMAIN_ID OUT.md   (for example 1.1)
-Every lesson field is included: summary, sections (text and bullet lists), the CISSP
-bridge, key points, example, pitfalls and exam angle. Quiz questions are left out."""
+Included: summary, sections (text and bullet lists), the CISSP
+bridge, key points, example and pitfalls. Left out: the quiz questions, and the guide's
+"exam angle" notes, which make claims about the exam that nobody outside ISC2 can know."""
 import json, re, sys
 
 guide, sub_id, out = sys.argv[1:4]
@@ -22,7 +23,6 @@ for task in sub["tasks"]:
     lines += ["KEY POINTS:"] + [f"- {k}" for k in les.get("keyPoints", [])]
     lines += ["EXAMPLE: " + les.get("example", "")]
     lines += ["PITFALLS:"] + [f"- {k}" for k in les.get("pitfalls", [])]
-    lines += ["EXAM ANGLE: " + les.get("examAngle", "")]
     known = {"summary", "sections", "cissp", "keyPoints", "example", "pitfalls", "examAngle"}
     for extra in sorted(set(les) - known):  # never drop a field silently
         lines += [f"{extra.upper()}: " + json.dumps(les[extra], ensure_ascii=False)]
