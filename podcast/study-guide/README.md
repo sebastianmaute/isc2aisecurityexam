@@ -32,8 +32,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 2.5 | Third-party and AI supply chain risks | about 32 min |
 | 2.6 | Accountability, human oversight and auditing | about 40 min |
 | 2.7 | AI security education and awareness | about 18 min |
+| 3.1 | AI data governance, lineage and accountability | about 36 min |
 
-The other 27 sub-domains are not done yet.
+The other 26 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
