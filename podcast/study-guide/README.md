@@ -12,14 +12,16 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | `scripts/` | One Markdown script per episode, written for text-to-speech |
 | `tools/extract.py` | Pulls one sub-domain's lessons out of the guide's HTML as notes for writing a script |
 | `tools/render.py` | Renders a script to MP3 with VoiceStudio, one voice per section |
+| `tools/queue.py` | Renders every script that has no MP3 yet, one after another, in sub-domain order |
 
 ## Episodes
 
 | Sub-domain | Episode | Length |
 |---|---|---|
 | 1.1 | AI concepts and security fundamentals | about 31 min |
+| 1.2 | Generative AI and modern architectures | about 49 min |
 
-The other 40 sub-domains are not done yet.
+The other 39 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
@@ -30,6 +32,7 @@ Needs Python 3, ffmpeg, and [VoiceStudio](https://voicestudio.sh) running locall
 1. Extract the source lessons: `python -I tools/extract.py <guide.html> 1.2 notes.md`
 2. Write `scripts/<id>-<title>.md` from the notes. Make no claims about the exam itself (what it asks, expects or rewards, or what the best answer is): nobody outside ISC2 knows its items. Write for listening: expand acronyms the first time they appear, say numbers in words, and turn lists into sentences. Each `##` heading starts a section, is spoken as a title, and switches the voice; a heading named "Recap" is not spoken. Text after a line with `---` is not read.
 3. Render: `python -I tools/render.py scripts/<id>-<title>.md "Study guide <id> <title>.mp3" <work folder>`. Clips are cached in the work folder by voice and text, so after an edit only the changed paragraphs are rendered again.
+4. Or render all pending scripts in a row: `python -I tools/queue.py <work root>`. It names each MP3 after the script's title line, and keeps watching for new scripts until nothing has been left to render for 30 minutes.
 
 ## Accuracy
 
