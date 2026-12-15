@@ -46,8 +46,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 4.5 | AI identification and authentication strategies | about 30 min |
 | 4.6 | AI authorisation and access controls | about 22 min |
 | 4.7 | Identity lifecycle and auditing | about 21 min |
+| 5.1 | AI security operations foundations and operational readiness | about 30 min |
 
-The other 13 sub-domains are not done yet.
+The other 12 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
