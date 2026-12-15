@@ -25,8 +25,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 1.5 | AI security fundamentals and threats | about 27 min |
 | 1.6 | AI controls, safeguards and principles | about 29 min |
 | 1.7 | AI solutions and use cases | about 22 min |
+| 2.1 | AI governance, frameworks and policies | about 35 min |
 
-The other 34 sub-domains are not done yet.
+The other 33 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
