@@ -11,6 +11,7 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 | `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,354 Ogg clips, one per question and answer side, in one folder per deck) |
 | `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
 | `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
+| `podcast/study-guide/` | A second audio series, adapted from a separate study guide: one episode per sub-domain, two narrators. **Licensed CC BY-NC-SA 4.0, not EUPL**; see its `README.md` and `LICENSE.md` |
 | `LICENSE` | EUPL-1.2 |
 
 ## Exam trainer
@@ -36,6 +37,10 @@ Seven core episodes walk through the six exam domains; ten bonus episodes go dee
 
 Each episode has its script in `podcast/scripts/` (`01-…` to `07-…` for the core episodes, `bonus-01-…` to `bonus-10-…` for the bonus episodes), so you can read along, correct the text, or regenerate the audio. The scripts are written for text-to-speech: no tables or symbols, acronyms expanded on first use. They contain no pause tags; stop the player when the narrator says "Pause now". The scripts predate trainer versions v22 to v26, so material added to the trainer since then (extra Domain 4 to 6 topics and the Domain 6 additions) is not yet in the audio course.
 
+### Study guide series
+
+`podcast/study-guide/` holds a second series, adapted from the lessons of "ISC2 AI Security — Domain Study Guide", a separate unofficial guide. It has one episode per sub-domain of the exam outline, about 30 minutes each, read by a male and a female narrator who alternate by task. So far only sub-domain 1.1 is done. The series has its own licence (CC BY-NC-SA 4.0) and its own README with the tools to extract, script and render episodes.
+
 ## Quality review
 
 The question bank has been through two full reviews (3 and 6 December 2026) against the exam outline and the cited sources. All findings from both reviews are fixed. A review register outside this repository records each finding, its evidence and the fix.
@@ -56,10 +61,14 @@ Corrections are welcome: open an issue with the question or card, what is wrong,
 
 Copyright © 2026 Sebastian Maute
 
-Except for the third-party material described below, the trainer, the mindmaps, the audio course and the scripts are licensed under the [European Union Public Licence v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (`SPDX-License-Identifier: EUPL-1.2`). See `LICENSE`.
+Except for the third-party material described below and the `podcast/study-guide/` folder, the trainer, the mindmaps, the audio course and the scripts are licensed under the [European Union Public Licence v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (`SPDX-License-Identifier: EUPL-1.2`). See `LICENSE`.
 
 ### Third-party material: non-commercial use only
 
 Cards and questions based on Cloud Security Alliance publications (MAESTRO, AI Controls Matrix, AI Model Risk Management Framework, MLOps Overview, LLM Threats Taxonomy, AI Organizational Responsibilities, Shadow Access) are not covered by the EUPL. They are © Cloud Security Alliance, summarised to explain the publications under the [CSA terms of use](https://cloudsecurityalliance.org/legal/website-terms-and-conditions), and may be used for non-commercial purposes only; commercial use requires a licence from CSA. In the trainer, each of these cards and questions names CSA as its source.
+
+### Study guide series: CC BY-NC-SA 4.0
+
+Everything in `podcast/study-guide/` is adapted from a study guide licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and is shared under that licence, for non-commercial use only. The EUPL does not apply to that folder. See `podcast/study-guide/LICENSE.md`.
 
 Names and trademarks of ISC2, OWASP, MITRE, NIST, CSA and other organisations belong to their owners. Material quoted or adapted from other third-party sources remains subject to those sources' own terms.

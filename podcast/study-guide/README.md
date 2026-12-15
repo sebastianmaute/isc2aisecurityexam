@@ -1,0 +1,36 @@
+# Study guide audio series
+
+An audio series made from the lessons of "ISC2 AI Security — Domain Study Guide", a separate, unofficial study guide published under CC BY-NC-SA 4.0. There is one episode per sub-domain of the exam outline, narrated by two voices that take turns by task.
+
+> **Different licence from the rest of this repository.** Everything in this folder is licensed under [CC BY-NC-SA 4.0](LICENSE.md), for non-commercial use only. The EUPL-1.2 that covers the rest of the repository does not apply here.
+
+## Contents
+
+| Path | What it holds |
+|---|---|
+| `Study guide <id> <title>.mp3` | Finished episodes (44.1 kHz mono, 128 kbps, −16 LUFS) |
+| `scripts/` | One Markdown script per episode, written for text-to-speech |
+| `tools/extract.py` | Pulls one sub-domain's lessons out of the guide's HTML as notes for writing a script |
+| `tools/render.py` | Renders a script to MP3 with VoiceStudio, one voice per section |
+
+## Episodes
+
+| Sub-domain | Episode | Length |
+|---|---|---|
+| 1.1 | AI concepts and security fundamentals | about 33 min |
+
+The other 40 sub-domains are not done yet.
+
+Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example, common traps and what the exam tends to ask), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
+
+## Making an episode
+
+Needs Python 3, ffmpeg, and [VoiceStudio](https://voicestudio.sh) running locally with the two saved voices "AI Security Narrator (male, British) v2" and "(female, British) v2". The voice IDs are set in `tools/render.py`.
+
+1. Extract the source lessons: `python -I tools/extract.py <guide.html> 1.2 notes.md`
+2. Write `scripts/<id>-<title>.md` from the notes. Write for listening: expand acronyms the first time they appear, say numbers in words, and turn lists into sentences. Each `##` heading starts a section, is spoken as a title, and switches the voice; a heading named "Recap" is not spoken. Text after a line with `---` is not read.
+3. Render: `python -I tools/render.py scripts/<id>-<title>.md "Study guide <id> <title>.mp3" <work folder>`. Clips are cached in the work folder by voice and text, so after an edit only the changed paragraphs are rendered again.
+
+## Accuracy
+
+The source guide says its lessons were written with the help of AI and not fully reviewed by a human. The scripts are adapted from it and have not been reviewed by a subject-matter expert either. Check facts against the official sources before relying on them. Unofficial; not affiliated with or endorsed by ISC2.
