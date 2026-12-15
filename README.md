@@ -39,7 +39,7 @@ Each episode has its script in `podcast/scripts/` (`01-…` to `07-…` for the 
 
 ### Study guide series
 
-`podcast/study-guide/` holds a second series, adapted from the lessons of "ISC2 AI Security — Domain Study Guide", a separate unofficial guide. It has one episode per sub-domain of the exam outline, 30 to 50 minutes each, read by a male and a female narrator who alternate by task. So far sub-domains 1.1 to 2.4 are done. The series has its own licence (CC BY-NC-SA 4.0) and its own README with the tools to extract, script and render episodes.
+`podcast/study-guide/` holds a second series, adapted from the lessons of "ISC2 AI Security — Domain Study Guide", a separate unofficial guide. It has one episode per sub-domain of the exam outline, 30 to 50 minutes each, read by a male and a female narrator who alternate by task. So far sub-domains 1.1 to 2.5 are done. The series has its own licence (CC BY-NC-SA 4.0) and its own README with the tools to extract, script and render episodes.
 
 ## Quality review
 
