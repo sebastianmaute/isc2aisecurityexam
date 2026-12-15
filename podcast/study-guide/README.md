@@ -36,8 +36,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 3.2 | Data privacy and compliance controls | about 30 min |
 | 3.3 | Securing AI training data and datasets | about 29 min |
 | 3.4 | Cryptographic and data protection solutions | about 39 min |
+| 3.5 | AI model lifecycle and security governance | about 37 min |
 
-The other 23 sub-domains are not done yet.
+The other 22 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
