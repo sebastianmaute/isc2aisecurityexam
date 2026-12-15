@@ -42,8 +42,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 4.1 | AI architecture and secure design principles | about 34 min |
 | 4.2 | Secure AI infrastructure and platforms | about 29 min |
 | 4.3 | Secure data and model deployment pipelines | about 31 min |
+| 4.4 | AI guardrails and controls | about 27 min |
 
-The other 17 sub-domains are not done yet.
+The other 16 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
