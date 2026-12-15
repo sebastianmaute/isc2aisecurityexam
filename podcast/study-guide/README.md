@@ -28,8 +28,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 2.1 | AI governance, frameworks and policies | about 35 min |
 | 2.2 | Responsible AI principles and ethics | about 28 min |
 | 2.3 | AI risk management and assessments | about 33 min |
+| 2.4 | Data privacy, protection and intellectual property rights | about 37 min |
 
-The other 31 sub-domains are not done yet.
+The other 30 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
