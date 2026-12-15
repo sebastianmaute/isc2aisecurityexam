@@ -14,7 +14,7 @@ Now the incident itself. Triage uses an AI-specific taxonomy: prompt injection, 
 
 Containment options are specific to AI. The outline lists model rollback, endpoint isolation, rate limiting, pipeline suspension and agent termination. Before you change anything, preserve the investigative artefacts: model states, weights, configurations and dataset snapshots.
 
-Here is a judgement call the exam likes. Evidence or kill switch first? As a rule, preserve evidence before rollback or retraining destroys it. The exception is active harm to people or the business. Then you stop the harm first, and preserve what you can.
+Here is a common judgement call. Evidence or kill switch first? As a rule, preserve evidence before rollback or retraining destroys it. The exception is active harm to people or the business. Then you stop the harm first, and preserve what you can.
 
 Investigation reconstructs the kill chain. How did the poisoned data get in? Which untrusted tool output steered the agent? Use root cause analysis, forensics and a timeline, and attempt attribution where possible. Eradication means sanitising the data, retraining and patching.
 
