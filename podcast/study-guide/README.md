@@ -49,8 +49,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 5.1 | AI security operations foundations and operational readiness | about 30 min |
 | 5.2 | Monitoring, logging and collecting AI security telemetry | about 32 min |
 | 5.3 | Detecting runtime threats, misuse and compromises | about 26 min |
+| 5.4 | Managing AI vulnerabilities and asset posture | about 29 min |
 
-The other 10 sub-domains are not done yet.
+The other 9 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
