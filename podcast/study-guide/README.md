@@ -53,8 +53,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 5.5 | Responding to and containing AI security incidents | about 31 min |
 | 5.6 | Investigating, eradicating and performing forensics on AI incidents | about 30 min |
 | 5.7 | Recovery, business continuity and post-incident reviews | about 30 min |
+| 6.1 | AI threat modelling and intelligence | about 34 min |
 
-The other 6 sub-domains are not done yet.
+The other 5 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
