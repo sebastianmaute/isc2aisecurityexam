@@ -58,8 +58,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 6.3 | Securing the AI supply chain, procurement and provenance | about 27 min |
 | 6.4 | AI security testing and red teaming | about 27 min |
 | 6.5 | Evaluating, validating and reporting assessment findings | about 31 min |
+| 6.6 | Defining, implementing and validating mitigations | about 32 min |
 
-The other 1 sub-domains are not done yet.
+All sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
