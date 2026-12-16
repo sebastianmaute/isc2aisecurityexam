@@ -55,8 +55,9 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 5.7 | Recovery, business continuity and post-incident reviews | about 30 min |
 | 6.1 | AI threat modelling and intelligence | about 34 min |
 | 6.2 | The secure AI development lifecycle and change management | about 25 min |
+| 6.3 | Securing the AI supply chain, procurement and provenance | about 27 min |
 
-The other 4 sub-domains are not done yet.
+The other 3 sub-domains are not done yet.
 
 Each episode has an intro, then each task of the sub-domain in turn (core ideas, the bridge from the CISSP, a worked example and common misconceptions), and closes with a recap. There are no recall questions. The male narrator reads the intro and task one, then the voices alternate by task.
 
