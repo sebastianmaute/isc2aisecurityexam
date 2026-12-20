@@ -1,9 +1,9 @@
-# Publishes the exam trainer (trainer/index.html only) to GitHub Pages.
+# Publishes the exam trainer (trainer/index.html and trainer/privacy.html only) to GitHub Pages.
 name: Publish trainer
 on:
   push:
     branches: [main]
-    paths: [trainer/index.html, .github/workflows/pages.yml]
+    paths: [trainer/index.html, trainer/privacy.html, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,13 +20,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: trainer/index.html
+          sparse-checkout: |
+            trainer/index.html
+            trainer/privacy.html
           sparse-checkout-cone-mode: false
       - name: Build site without Google Fonts (no visitor data to Google)
         run: |
           mkdir _site
           sed '/^<link [^>]*fonts\.googleapis\.com[^>]*>$/d' trainer/index.html > _site/index.html
-          ! grep -E 'fonts\.(googleapis|gstatic)\.com' _site/index.html
+          cp trainer/privacy.html _site/
+          if grep -rqE 'fonts\.(googleapis|gstatic)\.com' _site; then echo 'Google Fonts still referenced'; exit 1; fi
           grep -q 'mein.online-impressum.de/sebastianmaute' _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
