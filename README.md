@@ -8,7 +8,7 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 | Folder | What it holds |
 |---|---|
-| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,354 Ogg clips, one per question and answer side, in one folder per deck). The 48 cards added in v33 have no recording yet; the browser voice reads them |
+| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,450 Ogg clips, one per question and answer side, in one folder per deck) |
 | `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
 | `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
 | `podcast/study-guide/` | A second audio series, adapted from a separate study guide: one episode per sub-domain, two narrators. **Licensed CC BY-NC-SA 4.0, not EUPL**; see its `README.md` and `LICENSE.md` |
