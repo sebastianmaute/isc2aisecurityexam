@@ -8,7 +8,7 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 | Folder | What it holds |
 |---|---|
-| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,354 Ogg clips, one per question and answer side, in one folder per deck) |
+| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,354 Ogg clips, one per question and answer side, in one folder per deck). The 48 cards added in v33 have no recording yet; the browser voice reads them |
 | `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
 | `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
 | `podcast/study-guide/` | A second audio series, adapted from a separate study guide: one episode per sub-domain, two narrators. **Licensed CC BY-NC-SA 4.0, not EUPL**; see its `README.md` and `LICENSE.md` |
@@ -16,11 +16,11 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 ## Exam trainer
 
-Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v32 (10 December 2026), shown next to the title.
+Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v33 (20 December 2026), shown next to the title.
 
-- **Flashcards:** 1,677 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
+- **Flashcards:** 1,725 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
 - **Mindmap:** the six domains and 41 sub-domains of the exam outline.
-- **Practice quiz:** 527 scenario questions and 921 recall questions built from the flashcards.
+- **Practice quiz:** 547 scenario questions and 957 recall questions built from the flashcards.
   - Full mock exam: 160 scenario questions drawn by the outline weights, a 3-hour clock, no feedback and no going back until the end, then a review of the questions you missed.
   - Case files: four cases at one fictional company, four linked questions each, asked in order.
   - Per-question timer measured against the exam pace.
@@ -47,7 +47,7 @@ The question bank has been through two full reviews (3 and 6 December 2026) agai
 
 Still open:
 
-- Items marked "Written for this trainer" (about 430, added in trainer versions v20 to v24) were checked by their author only; an independent review is pending.
+- Items marked "Written for this trainer" (about 430 added in trainer versions v20 to v24, and 25 in v33) were checked by their author only; an independent review is pending.
 - Four points need a subject-matter expert: signed version attestations from hosted-model vendors, the intended meaning of "endpoint isolation", the wording on over-privileged agents, and the legal items against the current GDPR and EU AI Act texts.
 - Dates and versions that change: EU AI Act application dates after the Digital Omnibus, the draft NIST Cyber AI Profile (IR 8596), and the OWASP and MITRE ATLAS releases.
 
