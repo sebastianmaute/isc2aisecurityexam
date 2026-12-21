@@ -16,7 +16,7 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 ## Exam trainer
 
-Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v33 (20 December 2026), shown next to the title.
+Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v34 (21 December 2026), shown next to the title.
 
 - **Flashcards:** 1,725 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
 - **Mindmap:** the six domains and 41 sub-domains of the exam outline.
@@ -28,6 +28,9 @@ Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open
   - Weak-spot mode repeats missed and unsettled questions and adds new questions from your weakest sub-domains.
   - Statistics report by domain, sub-domain and source deck, with a CSV download.
   - Recall questions draw their wrong options from other cards, preferring the same domain and the same question form (Why, What, How). Cards whose answers would also fit the question are kept apart, so a recall question should not offer a second defensible answer.
+- **Keyboard:** the study loop works without a mouse; the keys are shown under each card and question.
+  - Cards: `Space` flips, `←` `→` move, `1` again, `2` got it, `T` tests the card's sub-domain or source deck, `/` searches, `Esc` leaves the search, `A` auto-play, `R` read aloud.
+  - Quiz: `A`–`D` or `1`–`4` select an answer, `Enter` checks it and moves on, `←` `→` look back at answered questions (not in the mock exam), `Esc` leaves the results.
 
 Progress is stored in your browser (`localStorage`). Use **Export history** and **Import history** to move it to another browser or device. Fonts load from Google Fonts when online; offline, the page uses system fonts. The online version always uses system fonts, so it sends nothing to Google. It does not include the recorded voice clips; download `trainer/narration_norm` to use them there.
 
