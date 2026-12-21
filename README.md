@@ -1,6 +1,6 @@
 # ISC2 AI Security Exam Prep
 
-Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a browser-based trainer with flashcards, a mindmap and a practice quiz.
+Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a browser-based trainer with a study guide, flashcards, a mindmap and a practice quiz.
 
 > **Not affiliated with or endorsed by ISC2.** The practice questions are written for this project from the public exam outline and the sources listed below. They are not ISC2 exam items, and practice scores do not predict an exam result. Exam details: [ISC2 AI Security Certification](https://www.isc2.org/new-ai-certification).
 
@@ -16,10 +16,11 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 ## Exam trainer
 
-Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v34 (21 December 2026), shown next to the title.
+Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v35 (21 December 2026), shown next to the title.
 
+- **Guide:** 197 lessons, one per topic of the exam outline, grouped by domain and sub-domain. Each shows key points to remember, common traps and the exam angle. **Test this lesson** asks 10 questions per lesson (1,970 in total) and explains every option; 8/10 or more marks the lesson as mastered, and you can also tick a lesson yourself. Progress shows overall, per domain and per sub-domain. Lesson scores are kept apart from the quiz statistics. The guide is adapted from a third-party guide and **licensed CC BY-NC-SA 4.0, not EUPL**; the source states that it was written with AI help and not fully reviewed by a person.
 - **Flashcards:** 1,725 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
-- **Mindmap:** the six domains and 41 sub-domains of the exam outline.
+- **Mindmap:** the six domains and 41 sub-domains of the exam outline. Click a topic to open its guide lesson.
 - **Practice quiz:** 547 scenario questions and 957 recall questions built from the flashcards.
   - Full mock exam: 160 scenario questions drawn by the outline weights, a 3-hour clock, no feedback and no going back until the end, then a review of the questions you missed.
   - Case files: four cases at one fictional company, four linked questions each, asked in order.
@@ -29,10 +30,11 @@ Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open
   - Statistics report by domain, sub-domain and source deck, with a CSV download.
   - Recall questions draw their wrong options from other cards, preferring the same domain and the same question form (Why, What, How). Cards whose answers would also fit the question are kept apart, so a recall question should not offer a second defensible answer.
 - **Keyboard:** the study loop works without a mouse; the keys are shown under each card and question.
+  - Guide: `←` `→` previous and next lesson, `T` tests the lesson; in a test `A`–`D` or `1`–`4` select, `Enter` checks and moves on, `←` looks back, `Esc` leaves the result.
   - Cards: `Space` flips, `←` `→` move, `1` again, `2` got it, `T` tests the card's sub-domain or source deck, `/` searches, `Esc` leaves the search, `A` auto-play, `R` read aloud.
   - Quiz: `A`–`D` or `1`–`4` select an answer, `Enter` checks it and moves on, `←` `→` look back at answered questions (not in the mock exam), `Esc` leaves the results.
 
-Progress is stored in your browser (`localStorage`). Use **Export history** and **Import history** to move it to another browser or device. Fonts load from Google Fonts when online; offline, the page uses system fonts. The online version always uses system fonts, so it sends nothing to Google. It does not include the recorded voice clips; download `trainer/narration_norm` to use them there.
+Progress is stored in your browser (`localStorage`). Use **Export history** and **Import history** on the Quiz tab to move your quiz history and guide progress to another browser or device; flashcard progress is not included. Fonts load from Google Fonts when online; offline, the page uses system fonts. The online version always uses system fonts, so it sends nothing to Google. It does not include the recorded voice clips; download `trainer/narration_norm` to use them there.
 
 ## Audio course
 
@@ -50,6 +52,7 @@ The question bank has been through two full reviews (3 and 6 December 2026) agai
 
 Still open:
 
+- The 197 guide lessons and 1,970 lesson questions (v35) come from a source that is not fully reviewed by a person. For this trainer they were screened by keyword for exam claims, outdated EU AI Act passages and conduct issues; Claude (an AI) then read all 1,970 questions one by one and corrected the errors it found. This was not a check of every statement against its official source, and a review by a human expert is still open.
 - Items marked "Written for this trainer" (about 430 added in trainer versions v20 to v24, and 25 in v33) were checked by their author only; an independent review is pending.
 - Four points need a subject-matter expert: signed version attestations from hosted-model vendors, the intended meaning of "endpoint isolation", the wording on over-privileged agents, and the legal items against the current GDPR and EU AI Act texts.
 - Dates and versions that change: EU AI Act application dates after the Digital Omnibus, the draft NIST Cyber AI Profile (IR 8596), and the OWASP and MITRE ATLAS releases.
@@ -64,7 +67,7 @@ Corrections are welcome: open an issue with the question or card, what is wrong,
 
 Copyright © 2026 Sebastian Maute
 
-Except for the third-party material described below and the `podcast/study-guide/` folder, the trainer, the mindmaps, the audio course and the scripts are licensed under the [European Union Public Licence v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (`SPDX-License-Identifier: EUPL-1.2`). See `LICENSE`.
+Except for the third-party material described below, the guide section of the trainer and the `podcast/study-guide/` folder, the trainer, the mindmaps, the audio course and the scripts are licensed under the [European Union Public Licence v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (`SPDX-License-Identifier: EUPL-1.2`). See `LICENSE`.
 
 ### Third-party material: non-commercial use only
 
@@ -73,5 +76,7 @@ Cards and questions based on Cloud Security Alliance publications (MAESTRO, AI C
 ### Study guide series: CC BY-NC-SA 4.0
 
 Everything in `podcast/study-guide/` is adapted from a study guide licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and is shared under that licence, for non-commercial use only. The EUPL does not apply to that folder. See `podcast/study-guide/LICENSE.md`.
+
+The same licence applies to the guide section of the trainer: the lessons and lesson questions in the `guidedata` and `guidequiz` blocks of `trainer/index.html`. They are adapted from "ISC2 AI Security — Domain Study Guide", an unofficial guide that names no author. Changes: only the key points, traps, exam angle and test questions of each lesson were taken over; the exam angle texts were rewritten and other passages edited to make no claims about the exam; EU AI Act passages were updated to the 2026 amendment (Regulation (EU) 2026/1744).
 
 Names and trademarks of ISC2, OWASP, MITRE, NIST, CSA and other organisations belong to their owners. Material quoted or adapted from other third-party sources remains subject to those sources' own terms.
