@@ -8,7 +8,7 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 | Folder | What it holds |
 |---|---|
-| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,450 Ogg clips, one per question and answer side, in one folder per deck) |
+| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,450 Ogg clips, one per question and answer side, in one folder per deck). `guide-narration/`: spoken versions of the guide lessons with their scripts, **CC BY-NC-SA 4.0, not EUPL** |
 | `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
 | `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
 | `podcast/study-guide/` | A second audio series, adapted from a separate study guide: one episode per sub-domain, two narrators. **Licensed CC BY-NC-SA 4.0, not EUPL**; see its `README.md` and `LICENSE.md` |
@@ -16,12 +16,12 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 ## Exam trainer
 
-Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v35 (21 December 2026), shown next to the title.
+Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v36 (21 December 2026), shown next to the title.
 
-- **Guide:** 197 lessons, one per topic of the exam outline, grouped by domain and sub-domain. Each shows key points to remember, common traps and the exam angle. **Test this lesson** asks 10 questions per lesson (1,970 in total) and explains every option; 8/10 or more marks the lesson as mastered, and you can also tick a lesson yourself. Progress shows overall, per domain and per sub-domain. Lesson scores are kept apart from the quiz statistics. The guide is adapted from a third-party guide and **licensed CC BY-NC-SA 4.0, not EUPL**; the source states that it was written with AI help and not fully reviewed by a person.
+- **Guide:** 197 lessons, one per topic of the exam outline, grouped by domain and sub-domain. Each shows key points to remember, common traps and the exam angle. **Test this lesson** asks 10 questions per lesson (1,970 in total) and explains every option; 8/10 or more marks the lesson as mastered, and you can also tick a lesson yourself. Progress shows overall, per domain and per sub-domain. Lesson scores are kept apart from the quiz statistics. **Read aloud** plays the recorded narration of a lesson, online and in a local copy of the `trainer` folder; you can pause it and let it continue with the next lesson. Without a recording, or if you switch it off under **Voice settings**, your browser's voice reads the text. If you downloaded only the page, click **Load recorded voice** and choose the `trainer/guide-narration` folder. Choosing the whole `trainer` folder loads the flashcard clips as well. The guide is adapted from a third-party guide and **licensed CC BY-NC-SA 4.0, not EUPL**; the source states that it was written with AI help and not fully reviewed by a person.
 - **Flashcards:** 1,725 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
 - **Mindmap:** the six domains and 41 sub-domains of the exam outline. Click a topic to open its guide lesson.
-- **Practice quiz:** 547 scenario questions and 957 recall questions built from the flashcards.
+- **Practice quiz:** 571 scenario questions that ask for the BEST, MOST suitable, FIRST or WORST option, and 957 recall questions built from the flashcards. Select an option, change it if you like, then submit it. Scenario questions then explain every option: why the right one is right and why each of the others is wrong. Recall questions check facts and terms; after you answer you see the full card and which question each wrong option belongs to. Scenario is the default; choose Recall or Mixed for the others.
   - Full mock exam: 160 scenario questions drawn by the outline weights, a 3-hour clock, no feedback and no going back until the end, then a review of the questions you missed.
   - Case files: four cases at one fictional company, four linked questions each, asked in order.
   - Per-question timer measured against the exam pace.
@@ -30,11 +30,11 @@ Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open
   - Statistics report by domain, sub-domain and source deck, with a CSV download.
   - Recall questions draw their wrong options from other cards, preferring the same domain and the same question form (Why, What, How). Cards whose answers would also fit the question are kept apart, so a recall question should not offer a second defensible answer.
 - **Keyboard:** the study loop works without a mouse; the keys are shown under each card and question.
-  - Guide: `←` `→` previous and next lesson, `T` tests the lesson; in a test `A`–`D` or `1`–`4` select, `Enter` checks and moves on, `←` looks back, `Esc` leaves the result.
+  - Guide: `←` `→` previous and next lesson, `T` tests the lesson, `R` read aloud; in a test `A`–`D` or `1`–`4` select, `Enter` checks and moves on, `←` looks back, `Esc` leaves the result.
   - Cards: `Space` flips, `←` `→` move, `1` again, `2` got it, `T` tests the card's sub-domain or source deck, `/` searches, `Esc` leaves the search, `A` auto-play, `R` read aloud.
-  - Quiz: `A`–`D` or `1`–`4` select an answer, `Enter` checks it and moves on, `←` `→` look back at answered questions (not in the mock exam), `Esc` leaves the results.
+  - Quiz: `A`–`D` or `1`–`4` select an answer, `Enter` submits it and moves on, `←` `→` look back at answered questions (not in the mock exam), `Esc` leaves the results.
 
-Progress is stored in your browser (`localStorage`). Use **Export history** and **Import history** on the Quiz tab to move your quiz history and guide progress to another browser or device; flashcard progress is not included. Fonts load from Google Fonts when online; offline, the page uses system fonts. The online version always uses system fonts, so it sends nothing to Google. It does not include the recorded voice clips; download `trainer/narration_norm` to use them there.
+Progress is stored in your browser (`localStorage`). Use **Export history** and **Import history** on the Quiz tab to move your quiz history and guide progress to another browser or device; flashcard progress is not included. Fonts load from Google Fonts when online; offline, the page uses system fonts. The online version always uses system fonts, so it sends nothing to Google. It includes the recorded guide lessons but not the flashcard clips; download `trainer/narration_norm` to use those there.
 
 ## Audio course
 
@@ -67,7 +67,7 @@ Corrections are welcome: open an issue with the question or card, what is wrong,
 
 Copyright © 2026 Sebastian Maute
 
-Except for the third-party material described below, the guide section of the trainer and the `podcast/study-guide/` folder, the trainer, the mindmaps, the audio course and the scripts are licensed under the [European Union Public Licence v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (`SPDX-License-Identifier: EUPL-1.2`). See `LICENSE`.
+Except for the third-party material described below, the guide section of the trainer and the folders `podcast/study-guide/` and `trainer/guide-narration/`, the trainer, the mindmaps, the audio course and the scripts are licensed under the [European Union Public Licence v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (`SPDX-License-Identifier: EUPL-1.2`). See `LICENSE`.
 
 ### Third-party material: non-commercial use only
 
@@ -78,5 +78,9 @@ Cards and questions based on Cloud Security Alliance publications (MAESTRO, AI C
 Everything in `podcast/study-guide/` is adapted from a study guide licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and is shared under that licence, for non-commercial use only. The EUPL does not apply to that folder. See `podcast/study-guide/LICENSE.md`.
 
 The same licence applies to the guide section of the trainer: the lessons and lesson questions in the `guidedata` and `guidequiz` blocks of `trainer/index.html`. They are adapted from "ISC2 AI Security — Domain Study Guide", an unofficial guide that names no author. Changes: only the key points, traps, exam angle and test questions of each lesson were taken over; the exam angle texts were rewritten and other passages edited to make no claims about the exam; EU AI Act passages were updated to the 2026 amendment (Regulation (EU) 2026/1744).
+
+### Guide narration: CC BY-NC-SA 4.0
+
+`trainer/guide-narration/` holds spoken versions of the guide lessons: scripts, recordings, pronunciation rules and the render tool. They are adapted from the same guide and shared under the same licence, for non-commercial use only. The EUPL does not apply to that folder. See `trainer/guide-narration/LICENSE.md`.
 
 Names and trademarks of ISC2, OWASP, MITRE, NIST, CSA and other organisations belong to their owners. Material quoted or adapted from other third-party sources remains subject to those sources' own terms.

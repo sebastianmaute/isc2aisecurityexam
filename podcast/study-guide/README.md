@@ -22,7 +22,7 @@ An audio series made from the lessons of "ISC2 AI Security — Domain Study Guid
 | 1.2 | Generative AI and modern architectures | about 49 min |
 | 1.3 | AI limitations and performance | about 30 min |
 | 1.4 | Data management and privacy in AI | about 33 min |
-| 1.5 | AI security fundamentals and threats | about 27 min |
+| 1.5 | AI security fundamentals and threats | about 28 min |
 | 1.6 | AI controls, safeguards and principles | about 29 min |
 | 1.7 | AI solutions and use cases | about 22 min |
 | 2.1 | AI governance, frameworks and policies | about 35 min |

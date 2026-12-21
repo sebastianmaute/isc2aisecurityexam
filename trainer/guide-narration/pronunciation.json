@@ -1,0 +1,219 @@
+[
+ {
+  "term": "ISO/IEC",
+  "replacement": "I S O, I E C",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "AI 600-1",
+  "replacement": "AI six hundred dash one",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "800-218A",
+  "replacement": "eight hundred dash two eighteen A",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SP 800-61",
+  "replacement": "S P eight hundred dash sixty-one",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SR 11-7",
+  "replacement": "S-R eleven dash seven",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SR 26-2",
+  "replacement": "S-R twenty-six dash two",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "LAION-5B",
+  "replacement": "Lion five B",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "NIS2",
+  "replacement": "N I S two",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "AAL3",
+  "replacement": "A A L three",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SLSA",
+  "replacement": "salsa",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SIEM",
+  "replacement": "sim",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "CIEM",
+  "replacement": "kim",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "DPoP",
+  "replacement": "dee pop",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "pgvector",
+  "replacement": "P G vector",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "MMLU",
+  "replacement": "M M L U",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "GRU",
+  "replacement": "gee are you",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "TOFU",
+  "replacement": "tofu",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "HumanEval",
+  "replacement": "human ee-val",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "CyberSecEval",
+  "replacement": "Cyber Seck Ee-val",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "AILuminate",
+  "replacement": "A I luminate",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SWE-bench",
+  "replacement": "swee bench",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "LLMjacking",
+  "replacement": "L L M jacking",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "torchtriton",
+  "replacement": "torch triton",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "OpenSSF",
+  "replacement": "Open S S F",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SynthID",
+  "replacement": "Synth I D",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "Tramèr",
+  "replacement": "Tra-mare",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "OWASP",
+  "replacement": "Oh-wasp",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "LINDDUN",
+  "replacement": "Lindun",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "SCHUFA",
+  "replacement": "Schufa",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "subprocessors",
+  "replacement": "sub processors",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ },
+ {
+  "term": "subprocessor",
+  "replacement": "sub processor",
+  "type": "respelling",
+  "language": "en",
+  "enabled": true
+ }
+]

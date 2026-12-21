@@ -1,9 +1,9 @@
-# Publishes the exam trainer (trainer/index.html and trainer/privacy.html only) to GitHub Pages.
+# Publishes the exam trainer (trainer/index.html, trainer/privacy.html and the recorded guide lessons) to GitHub Pages.
 name: Publish trainer
 on:
   push:
     branches: [main]
-    paths: [trainer/index.html, trainer/privacy.html, .github/workflows/pages.yml]
+    paths: [trainer/index.html, trainer/privacy.html, "trainer/guide-narration/audio/**", trainer/guide-narration/LICENSE.md, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
           sparse-checkout: |
             trainer/index.html
             trainer/privacy.html
+            trainer/guide-narration/audio/
+            trainer/guide-narration/LICENSE.md
           sparse-checkout-cone-mode: false
       - name: Build site without Google Fonts (no visitor data to Google)
         run: |
@@ -30,6 +32,17 @@ jobs:
           sed '/^<link [^>]*fonts\.googleapis\.com[^>]*>$/d' trainer/index.html > _site/index.html
           cp trainer/privacy.html _site/
           if grep -rqE 'fonts\.(googleapis|gstatic)\.com' _site; then echo 'Google Fonts still referenced'; exit 1; fi
+          mkdir -p _site/guide-narration/audio
+          cp trainer/guide-narration/LICENSE.md _site/guide-narration/
+          cp trainer/guide-narration/audio/*.ogg _site/guide-narration/audio/
+          python3 - <<'EOF'
+          import json, os, re, sys
+          html = open('_site/index.html', encoding='utf-8').read()
+          ids = [x['id'] for x in json.loads(re.search(r'id="guidedata">(.*?)</script>', html, re.S)[1])]
+          size = lambda i: os.path.getsize(p) if os.path.exists(p := f'_site/guide-narration/audio/{i}.ogg') else 0
+          missing = [i for i in ids if not size(i)]
+          sys.exit(f'Lessons without a recording: {missing}' if missing else 0)
+          EOF
           grep -q 'mein.online-impressum.de/sebastianmaute' _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

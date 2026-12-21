@@ -1,0 +1,942 @@
+{
+ "1.1.1": {
+  "key": "059a46932d3bb5",
+  "listen": []
+ },
+ "1.1.2": {
+  "key": "ba2c7ab0be07bc",
+  "listen": []
+ },
+ "1.1.3": {
+  "key": "6221c0a7f7b81d",
+  "listen": []
+ },
+ "1.1.4": {
+  "key": "72e11a059595ed",
+  "listen": []
+ },
+ "1.1.5": {
+  "key": "24735ee9e4e14f",
+  "listen": []
+ },
+ "1.2.1": {
+  "key": "d8fc9ce2df1a34",
+  "listen": []
+ },
+ "1.2.2": {
+  "key": "152ddffaa7e436",
+  "listen": []
+ },
+ "1.2.3": {
+  "key": "c9b12f0976ba69",
+  "listen": []
+ },
+ "1.2.4": {
+  "key": "afa1e8f0e4a855",
+  "listen": [
+   "paragraph 3: 'poisoned'->'poison'"
+  ]
+ },
+ "1.2.5": {
+  "key": "542ae8917c2564",
+  "listen": []
+ },
+ "1.2.6": {
+  "key": "801cf63d3355de",
+  "listen": []
+ },
+ "1.2.7": {
+  "key": "74d20b6cc076af",
+  "listen": []
+ },
+ "1.2.8": {
+  "key": "cc8160baabc357",
+  "listen": []
+ },
+ "1.2.9": {
+  "key": "a2216dbccda5de",
+  "listen": [
+   "paragraph 1: 'faiss'->'fas'"
+  ]
+ },
+ "1.3.1": {
+  "key": "78fbcacc7c5db6",
+  "listen": [
+   "paragraph 3: 'and'->'an'"
+  ]
+ },
+ "1.3.2": {
+  "key": "ad6255c578c13b",
+  "listen": []
+ },
+ "1.3.3": {
+  "key": "ea4b8df207a66d",
+  "listen": []
+ },
+ "1.3.4": {
+  "key": "fc779ab785281f",
+  "listen": [
+   "paragraph 3: 'bleu for'->'play over'; 'rouge'->'rudge'"
+  ]
+ },
+ "1.3.5": {
+  "key": "b1b2303730be0f",
+  "listen": [
+   "paragraph 3: 'and'->'an'"
+  ]
+ },
+ "1.4.1": {
+  "key": "6d37010c8d6131",
+  "listen": []
+ },
+ "1.4.2": {
+  "key": "fd9f954623d7f1",
+  "listen": [
+   "paragraph 1: 'come'->'comes'"
+  ]
+ },
+ "1.4.3": {
+  "key": "20218758552094",
+  "listen": []
+ },
+ "1.4.4": {
+  "key": "0d600c7638ed0b",
+  "listen": []
+ },
+ "1.4.5": {
+  "key": "b940466d15db3a",
+  "listen": [
+   "paragraph 2: 'minus'->''"
+  ]
+ },
+ "1.5.1": {
+  "key": "07e817936f8455",
+  "listen": [
+   "paragraph 1: '800 207'->'800207'",
+   "paragraph 3: 'scoped'->'scope'"
+  ]
+ },
+ "1.5.2": {
+  "key": "a906bf2fa79f73",
+  "listen": [
+   "paragraph 5: 'practize'->'practice'"
+  ]
+ },
+ "1.5.3": {
+  "key": "3c4f76347a7ca8",
+  "listen": []
+ },
+ "1.5.4": {
+  "key": "33333815bb4231",
+  "listen": [
+   "paragraph 3: 'privacy'->'prodivacy'",
+   "paragraph 6: 'practize'->'practice'"
+  ]
+ },
+ "1.6.1": {
+  "key": "d286a54f6f5d40",
+  "listen": []
+ },
+ "1.6.2": {
+  "key": "a37b0a9459e26e",
+  "listen": []
+ },
+ "1.6.3": {
+  "key": "0ce58af4239ae3",
+  "listen": []
+ },
+ "1.6.4": {
+  "key": "c3af720da810e1",
+  "listen": [
+   "paragraph 2: 'then'->'than'"
+  ]
+ },
+ "1.7.1": {
+  "key": "b52373c9e58956",
+  "listen": [
+   "paragraph 2: 'moffatt'->'moffat'"
+  ]
+ },
+ "1.7.2": {
+  "key": "26636fba828d18",
+  "listen": []
+ },
+ "1.7.3": {
+  "key": "758702634ebf0f",
+  "listen": [
+   "paragraph 2: 'combine'->'combined'"
+  ]
+ },
+ "2.1.1": {
+  "key": "63274b1a2e2ab9",
+  "listen": [
+   "paragraph 2: 'and'->'in'"
+  ]
+ },
+ "2.1.2": {
+  "key": "27cc7c52156231",
+  "listen": [
+   "paragraph 5: 'passed'->'past'"
+  ]
+ },
+ "2.1.3": {
+  "key": "b2df46a7550ce8",
+  "listen": []
+ },
+ "2.1.4": {
+  "key": "283945a8752d76",
+  "listen": [
+   "paragraph 0: 'inventories'->'inventory'"
+  ]
+ },
+ "2.1.5": {
+  "key": "eca6a4b6db6bf4",
+  "listen": [
+   "paragraph 2: 'federal'->'federals'"
+  ]
+ },
+ "2.2.1": {
+  "key": "fbf7d670edcb0c",
+  "listen": []
+ },
+ "2.2.2": {
+  "key": "3e87f6770e8b80",
+  "listen": []
+ },
+ "2.2.3": {
+  "key": "618d508f5cbc45",
+  "listen": [
+   "paragraph 3: ''->'stiffcrit'"
+  ]
+ },
+ "2.2.4": {
+  "key": "b6383b8954baec",
+  "listen": []
+ },
+ "2.3.1": {
+  "key": "219eb23e9dac36",
+  "listen": []
+ },
+ "2.3.2": {
+  "key": "698d64c49eea61",
+  "listen": []
+ },
+ "2.3.3": {
+  "key": "73f81d892933cb",
+  "listen": []
+ },
+ "2.3.4": {
+  "key": "e099e5c3788997",
+  "listen": [
+   "paragraph 2: 'store'->''"
+  ]
+ },
+ "2.3.5": {
+  "key": "bb3d0edfcf5983",
+  "listen": []
+ },
+ "2.4.1": {
+  "key": "012eab59cabee8",
+  "listen": []
+ },
+ "2.4.2": {
+  "key": "ffc19ed0877424",
+  "listen": [
+   "paragraph 1: 'bartz'->'barts'"
+  ]
+ },
+ "2.4.3": {
+  "key": "a93728f03762e0",
+  "listen": []
+ },
+ "2.4.4": {
+  "key": "b7df8b5a2a1fc2",
+  "listen": []
+ },
+ "2.4.5": {
+  "key": "7c5e5e1d12d675",
+  "listen": []
+ },
+ "2.5.1": {
+  "key": "4195fbbfba922d",
+  "listen": []
+ },
+ "2.5.2": {
+  "key": "2ead6ef1f572cf",
+  "listen": []
+ },
+ "2.5.3": {
+  "key": "bbea891a9f0e14",
+  "listen": []
+ },
+ "2.5.4": {
+  "key": "eb4f504cdda2cd",
+  "listen": []
+ },
+ "2.5.5": {
+  "key": "3af02242abe30c",
+  "listen": []
+ },
+ "2.6.1": {
+  "key": "701059f277ac37",
+  "listen": []
+ },
+ "2.6.2": {
+  "key": "6890e9a01dbb75",
+  "listen": []
+ },
+ "2.6.3": {
+  "key": "b4d37711e9ebe9",
+  "listen": []
+ },
+ "2.6.4": {
+  "key": "448d93c89f4153",
+  "listen": []
+ },
+ "2.6.5": {
+  "key": "6870b43571c866",
+  "listen": [
+   "paragraph 2: 'the 2nd of'->'2'; 'the 2nd of'->'2'"
+  ]
+ },
+ "2.6.6": {
+  "key": "b85a4e44cf6689",
+  "listen": []
+ },
+ "2.7.1": {
+  "key": "5beb8740bb60ec",
+  "listen": [
+   "paragraph 2: 'competences'->'competencies'"
+  ]
+ },
+ "2.7.2": {
+  "key": "7c82e3fc3ecf02",
+  "listen": []
+ },
+ "2.7.3": {
+  "key": "b2fe92f5719286",
+  "listen": []
+ },
+ "3.1.1": {
+  "key": "976a33c881c067",
+  "listen": []
+ },
+ "3.1.2": {
+  "key": "d3a70faa8a9fdd",
+  "listen": []
+ },
+ "3.1.3": {
+  "key": "917f4acdeb971d",
+  "listen": []
+ },
+ "3.1.4": {
+  "key": "6f3022abee6bca",
+  "listen": []
+ },
+ "3.1.5": {
+  "key": "802bd5d59018c8",
+  "listen": [
+   "paragraph 2: 'in toto slsa'->'intoto salsa'"
+  ]
+ },
+ "3.1.6": {
+  "key": "cd8030973dbeb9",
+  "listen": []
+ },
+ "3.2.1": {
+  "key": "6554cecee932b7",
+  "listen": [
+   "paragraph 1: 'cavoukians'->'kavoukians'",
+   "paragraph 4: 'linddun'->'linden'"
+  ]
+ },
+ "3.2.2": {
+  "key": "e042e32ed88ce0",
+  "listen": []
+ },
+ "3.2.3": {
+  "key": "a6cbd829791508",
+  "listen": []
+ },
+ "3.2.4": {
+  "key": "0eaa6c79f1ebea",
+  "listen": []
+ },
+ "3.3.1": {
+  "key": "0e2268689f3759",
+  "listen": [
+   "paragraph 3: 'write'->'right'"
+  ]
+ },
+ "3.3.2": {
+  "key": "9928888443e565",
+  "listen": []
+ },
+ "3.3.3": {
+  "key": "20a2911019582f",
+  "listen": []
+ },
+ "3.3.4": {
+  "key": "5836aa134108d3",
+  "listen": [
+   "paragraph 3: 'slsa'->'salsa'"
+  ]
+ },
+ "3.3.5": {
+  "key": "5182a3d098e4d1",
+  "listen": []
+ },
+ "3.4.1": {
+  "key": "b0e9ff729dc14e",
+  "listen": []
+ },
+ "3.4.2": {
+  "key": "614d78057d235c",
+  "listen": []
+ },
+ "3.4.3": {
+  "key": "260d189d2fa939",
+  "listen": []
+ },
+ "3.4.4": {
+  "key": "cf3f5b092c3281",
+  "listen": [
+   "paragraph 1: '800 57'->'857'"
+  ]
+ },
+ "3.4.5": {
+  "key": "b44e6cbdc6b9f0",
+  "listen": [
+   "paragraph 3: 'derived'->'derive'"
+  ]
+ },
+ "3.4.6": {
+  "key": "d9787b75e9bc9d",
+  "listen": [
+   "paragraph 1: '800 88'->'888'",
+   "paragraph 5: 'lessor'->'lesser'; 'lessor'->'lesser'"
+  ]
+ },
+ "3.5.1": {
+  "key": "e4e7a623624b34",
+  "listen": []
+ },
+ "3.5.2": {
+  "key": "781e28d6c79095",
+  "listen": []
+ },
+ "3.5.3": {
+  "key": "2e82631f1bd5c9",
+  "listen": []
+ },
+ "3.5.4": {
+  "key": "65ffbcec113d65",
+  "listen": []
+ },
+ "3.5.5": {
+  "key": "535676a33a1ce1",
+  "listen": []
+ },
+ "3.5.6": {
+  "key": "d6474f80b33097",
+  "listen": [
+   "paragraph 3: 'evident'->'evidence'"
+  ]
+ },
+ "3.6.1": {
+  "key": "bed75d6b96f111",
+  "listen": []
+ },
+ "3.6.2": {
+  "key": "43fb2306a2c7e8",
+  "listen": [
+   "paragraph 1: 'tramèr'->'traumer'",
+   "paragraph 3: 'coarse'->'course'"
+  ]
+ },
+ "3.6.3": {
+  "key": "cb6f57106fca37",
+  "listen": [
+   "paragraph 3: 'the 2nd of'->'2'; 'the 2nd of'->'2'"
+  ]
+ },
+ "3.6.4": {
+  "key": "6e63a19acb1cd2",
+  "listen": [
+   "paragraph 2: 'sigstore'->'sigstor'"
+  ]
+ },
+ "3.6.5": {
+  "key": "ff360e1401df12",
+  "listen": [
+   "paragraph 3: 'cached'->'cashed'"
+  ]
+ },
+ "3.7.1": {
+  "key": "c76bd036a6df79",
+  "listen": [
+   "paragraph 3: 'laion5b'->'lion5b'"
+  ]
+ },
+ "3.7.2": {
+  "key": "99ea0f126b0315",
+  "listen": [
+   "paragraph 0: 'provenance'->'prevenance'",
+   "paragraph 2: 'slsa'->'salsa'"
+  ]
+ },
+ "3.7.3": {
+  "key": "71bddeb502d71a",
+  "listen": [
+   "paragraph 2: 'qi'->'chee'"
+  ]
+ },
+ "4.1.1": {
+  "key": "dabf501cb999de",
+  "listen": [
+   "paragraph 2: '800 207'->'80027'"
+  ]
+ },
+ "4.1.2": {
+  "key": "065275bb9c0fd6",
+  "listen": []
+ },
+ "4.1.3": {
+  "key": "752abe10723873",
+  "listen": []
+ },
+ "4.1.4": {
+  "key": "90daece421b65e",
+  "listen": []
+ },
+ "4.1.5": {
+  "key": "be807a0af996c4",
+  "listen": []
+ },
+ "4.2.1": {
+  "key": "7ddd06ba5ad3d9",
+  "listen": []
+ },
+ "4.2.2": {
+  "key": "a005f222cc36ae",
+  "listen": [
+   "paragraph 3: 'root'->'route'"
+  ]
+ },
+ "4.2.3": {
+  "key": "e68885a6084f26",
+  "listen": []
+ },
+ "4.2.4": {
+  "key": "738fd9d241d0b6",
+  "listen": []
+ },
+ "4.2.5": {
+  "key": "42fabf8a02ff51",
+  "listen": [
+   "paragraph 3: 'sanitize'->'sanitized'"
+  ]
+ },
+ "4.3.1": {
+  "key": "1163da1f9884b6",
+  "listen": [
+   "paragraph 0: 'pipelines'->'pipe'",
+   "paragraph 2: 'least'->'leased'"
+  ]
+ },
+ "4.3.2": {
+  "key": "bc206629a0f7d5",
+  "listen": []
+ },
+ "4.3.3": {
+  "key": "fe4d6641e9d140",
+  "listen": []
+ },
+ "4.3.4": {
+  "key": "f74ffefb0f7bb8",
+  "listen": []
+ },
+ "4.3.5": {
+  "key": "748866cd344071",
+  "listen": [
+   "paragraph 2: 'sisa'->'cesa'",
+   "paragraph 4: 'kurbo'->'curbo'"
+  ]
+ },
+ "4.4.1": {
+  "key": "edafe6a511742d",
+  "listen": []
+ },
+ "4.4.2": {
+  "key": "f5e87e8c972181",
+  "listen": []
+ },
+ "4.4.3": {
+  "key": "9fb1b99eb78427",
+  "listen": [
+   "paragraph 2: ''->'percent'"
+  ]
+ },
+ "4.4.4": {
+  "key": "fb1d26ab49ad36",
+  "listen": []
+ },
+ "4.5.1": {
+  "key": "ef1c6583934538",
+  "listen": [
+   "paragraph 3: 'spiffe'->'spf'"
+  ]
+ },
+ "4.5.2": {
+  "key": "f990b02824b5cd",
+  "listen": []
+ },
+ "4.5.3": {
+  "key": "f83b8d4b8060ad",
+  "listen": [
+   "paragraph 1: 'spiffe'->'spiff'"
+  ]
+ },
+ "4.5.4": {
+  "key": "d2b73e8596af16",
+  "listen": [
+   "paragraph 0: 'sso'->''",
+   "paragraph 3: 'ciba'->'cber'"
+  ]
+ },
+ "4.5.5": {
+  "key": "11204187c341a6",
+  "listen": []
+ },
+ "4.6.1": {
+  "key": "318a5ec4d9ea73",
+  "listen": []
+ },
+ "4.6.2": {
+  "key": "609a0ac9b2f90a",
+  "listen": [
+   "paragraph 2: 'cedar'->'ceda'"
+  ]
+ },
+ "4.6.3": {
+  "key": "309abc926c95f8",
+  "listen": []
+ },
+ "4.6.4": {
+  "key": "52730e72d1758b",
+  "listen": []
+ },
+ "4.7.1": {
+  "key": "0d1057d14a39b4",
+  "listen": []
+ },
+ "4.7.2": {
+  "key": "1bebeeb23847dd",
+  "listen": []
+ },
+ "4.7.3": {
+  "key": "4774c18d8ef90b",
+  "listen": [
+   "paragraph 3: 'ciem'->'kim'"
+  ]
+ },
+ "4.7.4": {
+  "key": "728d30058f4cc5",
+  "listen": [
+   "paragraph 6: 'costs'->'cost'"
+  ]
+ },
+ "5.1.1": {
+  "key": "ffc1efdf5e5b85",
+  "listen": []
+ },
+ "5.1.2": {
+  "key": "a4aa4028502658",
+  "listen": []
+ },
+ "5.1.3": {
+  "key": "9c49c7bd022722",
+  "listen": []
+ },
+ "5.1.4": {
+  "key": "9bcc6ed0e46a96",
+  "listen": [
+   "paragraph 3: 'practize'->'practice'"
+  ]
+ },
+ "5.1.5": {
+  "key": "29bae2c5874ba4",
+  "listen": []
+ },
+ "5.2.1": {
+  "key": "be3b0ba6da48d2",
+  "listen": []
+ },
+ "5.2.2": {
+  "key": "e3e58427cad840",
+  "listen": []
+ },
+ "5.2.3": {
+  "key": "8fc0f862b30b3d",
+  "listen": [
+   "paragraph 2: 'once'->'on'",
+   "paragraph 4: 'once'->'on'"
+  ]
+ },
+ "5.2.4": {
+  "key": "8533f2da93be10",
+  "listen": []
+ },
+ "5.2.5": {
+  "key": "088bae616c29c3",
+  "listen": []
+ },
+ "5.3.1": {
+  "key": "27a56fc1e470a7",
+  "listen": []
+ },
+ "5.3.2": {
+  "key": "42a0abe24286e1",
+  "listen": []
+ },
+ "5.3.3": {
+  "key": "b13ae4a4995e00",
+  "listen": []
+ },
+ "5.3.4": {
+  "key": "44ade8f12b4c51",
+  "listen": []
+ },
+ "5.3.5": {
+  "key": "8b6e9a7db75adf",
+  "listen": []
+ },
+ "5.4.1": {
+  "key": "00f6ece7e7cbfa",
+  "listen": []
+ },
+ "5.4.2": {
+  "key": "8f84a70168afd0",
+  "listen": []
+ },
+ "5.4.3": {
+  "key": "3cb2ef4decd285",
+  "listen": []
+ },
+ "5.4.4": {
+  "key": "73a954659313d6",
+  "listen": []
+ },
+ "5.4.5": {
+  "key": "c198a2df92b11e",
+  "listen": []
+ },
+ "5.5.1": {
+  "key": "6e35543e3365d9",
+  "listen": [
+   "paragraph 5: 'practize'->'practice'"
+  ]
+ },
+ "5.5.2": {
+  "key": "3a00ed57bc886f",
+  "listen": [
+   "paragraph 4: 'practize'->'practice'"
+  ]
+ },
+ "5.5.3": {
+  "key": "f0f8bffe88d019",
+  "listen": []
+ },
+ "5.5.4": {
+  "key": "e391892bd4ed43",
+  "listen": []
+ },
+ "5.5.5": {
+  "key": "7f67362e495159",
+  "listen": []
+ },
+ "5.6.1": {
+  "key": "1bee62bd4b48de",
+  "listen": [
+   "paragraph 1: 'attck'->'attack'"
+  ]
+ },
+ "5.6.2": {
+  "key": "c1f3a5c159a398",
+  "listen": []
+ },
+ "5.6.3": {
+  "key": "fdf839b721b401",
+  "listen": [
+   "paragraph 5: 'an'->'and'"
+  ]
+ },
+ "5.6.4": {
+  "key": "7be15d33eb3239",
+  "listen": []
+ },
+ "5.6.5": {
+  "key": "788ee0dd95e890",
+  "listen": [
+   "paragraph 1: 'variants'->'variance'"
+  ]
+ },
+ "5.7.1": {
+  "key": "d33ab0599d0695",
+  "listen": []
+ },
+ "5.7.2": {
+  "key": "285376d55c8283",
+  "listen": []
+ },
+ "5.7.3": {
+  "key": "f597899ffd9fde",
+  "listen": []
+ },
+ "5.7.4": {
+  "key": "6fcdbe66d36150",
+  "listen": []
+ },
+ "5.7.5": {
+  "key": "e085079225cc8b",
+  "listen": []
+ },
+ "6.1.1": {
+  "key": "e2cfe1c3a8788a",
+  "listen": [
+   "paragraph 2: 'linddun'->'linden'"
+  ]
+ },
+ "6.1.2": {
+  "key": "cbd9800a33632c",
+  "listen": []
+ },
+ "6.1.3": {
+  "key": "c7b9fef8352e67",
+  "listen": []
+ },
+ "6.1.4": {
+  "key": "35719d728442e2",
+  "listen": [
+   "paragraph 2: ''->'and'"
+  ]
+ },
+ "6.1.5": {
+  "key": "5d95c6a86c8fe8",
+  "listen": []
+ },
+ "6.2.1": {
+  "key": "1647f703de15e3",
+  "listen": [
+   "paragraph 0: 'environments'->''",
+   "paragraph 2: 'pyrit'->'pirate'; 'promptfoo'->'promptfu'"
+  ]
+ },
+ "6.2.2": {
+  "key": "a36263c12b38cb",
+  "listen": []
+ },
+ "6.2.3": {
+  "key": "d3fffced9da6b8",
+  "listen": []
+ },
+ "6.2.4": {
+  "key": "1a58dabb4c4cef",
+  "listen": []
+ },
+ "6.3.1": {
+  "key": "821b195dcada16",
+  "listen": []
+ },
+ "6.3.2": {
+  "key": "8ae7fcbc6cadc1",
+  "listen": [
+   "paragraph 3: 'versus'->'v'"
+  ]
+ },
+ "6.3.3": {
+  "key": "ee41ee984df346",
+  "listen": [
+   "paragraph 3: 'fulcio'->'fulsio'; 'rekor'->'recall'; 'slsa'->'salsa'"
+  ]
+ },
+ "6.3.4": {
+  "key": "98cbb2b84e5c48",
+  "listen": []
+ },
+ "6.4.1": {
+  "key": "dec4532c3ca20b",
+  "listen": []
+ },
+ "6.4.2": {
+  "key": "5abc84b319b5ff",
+  "listen": []
+ },
+ "6.4.3": {
+  "key": "045c7b7133a309",
+  "listen": []
+ },
+ "6.4.4": {
+  "key": "dee0857afe0fc2",
+  "listen": [
+   "paragraph 2: 'pyrit'->'pirate'; 'promptfoo'->'promptfu'; 'giskard'->'giscard'",
+   "paragraph 3: 'counterfit textattack cleverhans'->'counterfeit text attack clever hands'",
+   "paragraph 5: 'tool'->'tools'"
+  ]
+ },
+ "6.5.1": {
+  "key": "4a10c0e60c576d",
+  "listen": [
+   "paragraph 0: 'triage'->'tridge'",
+   "paragraph 4: 'owasps'->'owasp'"
+  ]
+ },
+ "6.5.2": {
+  "key": "290ddbcc158f2b",
+  "listen": []
+ },
+ "6.5.3": {
+  "key": "406d87311d4fcf",
+  "listen": [
+   "paragraph 2: 'model'->'mute'",
+   "paragraph 3: 'there'->'their'",
+   "paragraph 4: 'attck'->'attack'"
+  ]
+ },
+ "6.5.4": {
+  "key": "b99b48632eb57d",
+  "listen": []
+ },
+ "6.5.5": {
+  "key": "354fdcfb02d2f2",
+  "listen": []
+ },
+ "6.6.1": {
+  "key": "13b951445e761a",
+  "listen": [
+   "paragraph 2: 'provenance'->'preventance'"
+  ]
+ },
+ "6.6.2": {
+  "key": "9c266eba425d76",
+  "listen": []
+ },
+ "6.6.3": {
+  "key": "af9a25eac6f685",
+  "listen": [
+   "paragraph 2: 'poisoned'->'poison'"
+  ]
+ },
+ "6.6.4": {
+  "key": "78cd2e9112eec5",
+  "listen": [
+   "paragraph 2: 'a'->'the'"
+  ]
+ },
+ "6.6.5": {
+  "key": "f86c640d57cd91",
+  "listen": [
+   "paragraph 2: 'manage'->'managed'"
+  ]
+ }
+}
