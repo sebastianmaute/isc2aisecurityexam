@@ -2,21 +2,18 @@
 
 Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a browser-based trainer with a study guide, flashcards, a mindmap and a practice quiz.
 
+**[Open the trainer in your browser](https://sebastianmaute.github.io/isc2aisecurityexam/)**: free, no account, nothing to install.
+
+- **197 guide lessons**, each with a short test
+- **1,725 flashcards** in 14 decks
+- **571 scenario questions** and a full 3-hour mock exam
+- **Audio course** with 17 episodes, and a study guide series with 41
+
 > **Not affiliated with or endorsed by ISC2.** The practice questions are written for this project from the public exam outline and the sources listed below. They are not ISC2 exam items, and practice scores do not predict an exam result. Exam details: [ISC2 AI Security Certification](https://www.isc2.org/new-ai-certification).
-
-## Contents
-
-| Folder | What it holds |
-|---|---|
-| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,450 Ogg clips, one per question and answer side, in one folder per deck). `guide-narration/`: spoken versions of the guide lessons with their scripts, **CC BY-NC-SA 4.0, not EUPL** |
-| `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
-| `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
-| `podcast/study-guide/` | A second audio series, adapted from a separate study guide: one episode per sub-domain, two narrators. **Licensed CC BY-NC-SA 4.0, not EUPL**; see its `README.md` and `LICENSE.md` |
-| `LICENSE` | EUPL-1.2 |
 
 ## Exam trainer
 
-Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open `trainer/index.html` in a current browser. No install, no build step, no account. Current version: v36 (21 December 2026), shown next to the title.
+Use it [online](https://sebastianmaute.github.io/isc2aisecurityexam/), or download [`trainer/index.html`](trainer/index.html) and open it in a current browser. You don't need to clone the repository, which is large (about 1.6 GB) because of the audio. Current version: v36 (21 December 2026), shown next to the title.
 
 - **Guide:** 197 lessons, one per topic of the exam outline, grouped by domain and sub-domain. Each shows key points to remember, common traps and the exam angle. **Test this lesson** asks 10 questions per lesson (1,970 in total) and explains every option; 8/10 or more marks the lesson as mastered, and you can also tick a lesson yourself. Progress shows overall, per domain and per sub-domain. Lesson scores are kept apart from the quiz statistics. **Read aloud** plays the recorded narration of a lesson, online and in a local copy of the `trainer` folder; you can pause it and let it continue with the next lesson. Without a recording, or if you switch it off under **Voice settings**, your browser's voice reads the text. If you downloaded only the page, click **Load recorded voice** and choose the `trainer/guide-narration` folder. Choosing the whole `trainer` folder loads the flashcard clips as well. The guide is adapted from a third-party guide and **licensed CC BY-NC-SA 4.0, not EUPL**; the source states that it was written with AI help and not fully reviewed by a person.
 - **Flashcards:** 1,725 cards in 14 decks: the six exam domains, exam facts, and decks for OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, NIST (AI RMF, AI 600-1, AI 100-2, draft Cyber AI Profile), CSA (MAESTRO, AI Controls Matrix), the EU AI Act and ISO/IEC 42001. Auto-play steps through the cards on its own, and Read aloud speaks each question and answer with your browser's built-in voices; no audio is sent to a service. For a recorded voice instead, click **Load recorded voice** and choose the `trainer/narration_norm` folder: each card then plays its question and answer clip from your device at the chosen speed, and cards without a clip fall back to the browser voice.
@@ -29,10 +26,16 @@ Use it online at <https://sebastianmaute.github.io/isc2aisecurityexam/>, or open
   - Weak-spot mode repeats missed and unsettled questions and adds new questions from your weakest sub-domains.
   - Statistics report by domain, sub-domain and source deck, with a CSV download.
   - Recall questions draw their wrong options from other cards, preferring the same domain and the same question form (Why, What, How). Cards whose answers would also fit the question are kept apart, so a recall question should not offer a second defensible answer.
+
+<details>
+<summary>Keyboard shortcuts</summary>
+
 - **Keyboard:** the study loop works without a mouse; the keys are shown under each card and question.
   - Guide: `←` `→` previous and next lesson, `T` tests the lesson, `R` read aloud; in a test `A`–`D` or `1`–`4` select, `Enter` checks and moves on, `←` looks back, `Esc` leaves the result.
   - Cards: `Space` flips, `←` `→` move, `1` again, `2` got it, `T` tests the card's sub-domain or source deck, `/` searches, `Esc` leaves the search, `A` auto-play, `R` read aloud.
   - Quiz: `A`–`D` or `1`–`4` select an answer, `Enter` submits it and moves on, `←` `→` look back at answered questions (not in the mock exam), `Esc` leaves the results.
+
+</details>
 
 Progress is stored in your browser (`localStorage`). Use **Export history** and **Import history** on the Quiz tab to move your quiz history and guide progress to another browser or device; flashcard progress is not included. Fonts load from Google Fonts when online; offline, the page uses system fonts. The online version always uses system fonts, so it sends nothing to Google. It includes the recorded guide lessons but not the flashcard clips; download `trainer/narration_norm` to use those there.
 
@@ -45,6 +48,16 @@ Each episode has its script in `podcast/scripts/` (`01-…` to `07-…` for the 
 ### Study guide series
 
 `podcast/study-guide/` holds a second series, adapted from the lessons of "ISC2 AI Security — Domain Study Guide", a separate unofficial guide. It has one episode per sub-domain of the exam outline, about 20 to 40 minutes each, read by a male and a female narrator who alternate by task. All 41 sub-domains are done. The series has its own licence (CC BY-NC-SA 4.0) and its own README with the tools to extract, script and render episodes.
+
+## Folders
+
+| Folder | What it holds |
+|---|---|
+| `trainer/` | `index.html`: the exam trainer, one self-contained page. `narration_norm/`: optional recorded voice for the flashcards (3,450 Ogg clips, one per question and answer side, in one folder per deck). `guide-narration/`: spoken versions of the guide lessons with their scripts, **CC BY-NC-SA 4.0, not EUPL** |
+| `mindmap/` | Printable A4 mindmaps of the exam outline (PDF): full and outline-only |
+| `podcast/` | The audio course: scripts in `podcast/scripts/` (one Markdown file per episode); generated episode audio goes in `podcast/` |
+| `podcast/study-guide/` | A second audio series, adapted from a separate study guide: one episode per sub-domain, two narrators. **Licensed CC BY-NC-SA 4.0, not EUPL**; see its `README.md` and `LICENSE.md` |
+| `LICENSE` | EUPL-1.2 |
 
 ## Quality review
 
