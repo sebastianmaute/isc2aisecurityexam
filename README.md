@@ -11,6 +11,8 @@ Unofficial prep kit for the ISC2 AI Security pilot exam: an audio course plus a 
 
 > **Not affiliated with or endorsed by ISC2.** The practice questions are written for this project from the public exam outline and the sources listed below. They are not ISC2 exam items, and practice scores do not predict an exam result. Exam details: [ISC2 AI Security Certification](https://www.isc2.org/new-ai-certification).
 
+**From the same author:** [Notes on Leadership & AI](https://sebastianmaute.substack.com), a free newsletter and podcast on AI agents, identity, security and leading teams. The question it keeps returning to: when an AI agent acts, who answers for it?
+
 ## Exam trainer
 
 Use it [online](https://sebastianmaute.github.io/isc2aisecurityexam/), or download [`trainer/index.html`](trainer/index.html) and open it in a current browser. You don't need to clone the repository, which is large (about 1.6 GB) because of the audio. Current version: v39 (26 December 2026), shown next to the title.
