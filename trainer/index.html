@@ -225,6 +225,30 @@ ol.mm small{display:block;font:12px var(--f-mono);color:var(--muted)}
 #abTip[hidden]{display:none}
 #abTip b{display:block;font:600 15px/1.3 var(--f-display);margin-bottom:3px}
 @media print{#abTip{display:none}.ab{text-decoration:none}}
+/* Glossary */
+.gl{max-width:880px;margin:0 auto}
+.gl-bar{position:sticky;top:var(--hdr,76px);z-index:3;background:var(--bg);padding:8px 0 10px;margin-top:-8px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.gl-az{display:flex;gap:2px;flex-wrap:wrap}
+.gl-az button{font:600 13px var(--f-mono);min-width:30px;padding:5px 0;border-color:transparent;background:transparent;color:var(--accent)}
+.gl-az button:hover{border-color:var(--accent)}
+.gl-info{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.gl h3{font:700 22px/1.2 var(--f-display);color:var(--accent);margin:22px 0 4px}
+.gl h3:focus{outline:none}
+.gl dl{margin:0}
+.gl-e{padding:12px 0;border-bottom:1px solid var(--line)}
+.gl-e dt{font:600 17px/1.35 var(--f-display);overflow-wrap:anywhere}
+.gl-e dt span{font:500 15px/1.4 var(--f-body);color:var(--muted);margin-left:8px}
+.gl-e dd{margin:4px 0 0}
+.gl-e .a p:last-child{margin-bottom:0}
+.gl-src{font:12px/1.6 var(--f-mono);color:var(--muted);margin:6px 0 0}
+.gl-src button.link{font:inherit;color:var(--accent);text-align:left;padding:0}
+#glList :is(a,button,[tabindex]){scroll-margin-top:calc(var(--hdr,76px) + var(--glb,0px) + 12px)}
+@media (max-width:760px){.gl-az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gl-az button{flex:none;min-width:34px;padding:7px 0}.gl-bar .tools{flex-wrap:nowrap}.gl-bar .tools input{flex:1 1 0}.gl-bar .tools select{flex:0 1 40%}.gl-bar .keys{display:none}}
+.gl-more{margin-top:16px;padding:18px}
+.gl-more button{align-self:flex-start;text-align:left;overflow-wrap:anywhere}
+@media (max-height:600px){.gl-bar{position:static}}
+.gl-bar.flow{position:static}
+@media print{.gl-bar{position:static}.gl-az{display:none}}
 /* Guide */
 .gd{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
 .gd-side{padding:16px;gap:10px;position:sticky;top:calc(var(--hdr,76px) + 12px);max-height:calc(100vh - var(--hdr,76px) - 24px);overflow:auto}
@@ -277,15 +301,17 @@ button:disabled{opacity:.5;cursor:default}
 .gd-miss .bad{color:var(--warn)}
 @media (max-width:860px){.gd{grid-template-columns:minmax(0,1fr);gap:14px}.gd-side{position:static;max-height:none}#gdOutline>summary{display:list-item;cursor:pointer;font-weight:600;padding:6px 0}}
 @media (max-width:620px){header .brand{flex:1 1 0}header .tabs{width:100%;order:3}header .tabs a{flex:1;text-align:center;padding:7px 4px;letter-spacing:.02em}}
+@media (max-width:480px){header .tabs{gap:0}header .tabs a{flex:1 1 auto;font-size:13px;letter-spacing:0;text-transform:none;padding:8px 2px}}
 </style>
 
 <header><div class="wrap bar">
-  <div class="brand"><b>AI Security Exam Trainer <span class="ver" title="Trainer version and release date">v39 · 26 Dec 2026</span></b><span>ISC2 AI Security Pilot · OWASP · MITRE ATLAS · NIST · CSA</span></div>
+  <div class="brand"><b>AI Security Exam Trainer <span class="ver" title="Trainer version and release date">v40 · 31 Dec 2026</span></b><span>ISC2 AI Security Pilot · OWASP · MITRE ATLAS · NIST · CSA</span></div>
   <nav class="tabs" aria-label="Views">
     <a href="#guide" id="tab-guide">Guide</a>
     <a href="#cards" id="tab-cards">Flashcards</a>
     <a href="#map" id="tab-map">Mindmap</a>
     <a href="#quiz" id="tab-quiz">Quiz</a>
+    <a href="#glossary" id="tab-glossary">Glossary</a>
   </nav>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="Colour theme: automatic. Switch to light">
     <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><g class="i-auto"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></g><g class="i-light"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><g class="i-dark"><path d="M15.5 12.6A6.6 6.6 0 0 1 7.4 4.5a6.6 6.6 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g></svg>
@@ -392,6 +418,18 @@ button:disabled{opacity:.5;cursor:default}
       </aside>
     </div>
   </section>
+
+  <section id="view-glossary" hidden>
+    <div class="gl">
+      <div class="gl-bar">
+        <div class="tools"><input id="glQ" type="search" placeholder="Search the glossary, e.g. DP-SGD, drift, poisoning" aria-label="Search the glossary" autocomplete="off" spellcheck="false"><select id="glKind" aria-label="Show"><option value="">Abbreviations and terms</option><option value="a">Abbreviations only</option><option value="t">Terms only</option></select></div>
+        <div class="gl-az" id="glAz" role="group" aria-label="Go to letter"></div>
+        <div class="gl-info"><span class="sync" id="glN" role="status"></span><span class="keys"><kbd>/</kbd> search, <kbd>Esc</kbd> clears it</span></div>
+      </div>
+      <div id="glList"></div>
+      <p class="note" style="margin-top:16px">The abbreviations are the ones behind the boxes in the guide and on the flashcards. Their full names and descriptions were written by Claude (an AI) from general knowledge and were not checked one by one against a primary source. Each term shows the answer of the flashcard that explains it, with that card's source.</p>
+    </div>
+  </section>
 </main>
 
 <footer><div class="wrap">
@@ -440,6 +478,7 @@ button:disabled{opacity:.5;cursor:default}
     <li><b>Case studies (retrieved 3 Dec 2026):</b> <a href="https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/">Microsoft, Learning from Tay's introduction (25 Mar 2016)</a> · <a href="https://www.reedsmith.com/our-insights/blogs/viewpoints/102ilzz/chatgpt-artificial-intelligence-tool-generates-fake-opinions/">Reed Smith summary of Mata v. Avianca (S.D.N.Y. 2023)</a> · <a href="https://arxiv.org/abs/2406.10279v3">Spracklen et al., We Have a Package for You! (USENIX Security 2025)</a> · <a href="https://aclu.org/cases/williams-v-city-of-detroit-face-recognition-false-arrest">ACLU, Williams v. City of Detroit</a> · <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">Civil Resolution Tribunal, 2024 BCCRT 149</a> · <a href="https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Euronews / Reuters report (10 Oct 2018)</a> · <a href="https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_de">EDPB news on the Dutch SA decision (2024)</a> · <a href="https://garanteprivacy.it/garante/doc.jsp?ID=9870832">Garante decision of 30 Mar 2023; WSGR on the 2026 ruling</a> · <a href="https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/">Fortune (2 May 2023)</a> · <a href="https://www.techtarget.com/cybersecurity/news/366552399/Microsoft-AI-researchers-mistakenly-expose-38-TB-of-data">TechTarget on the Wiz and Microsoft disclosure (Sep 2023)</a> · <a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/">JFrog (27 Feb 2024)</a> · <a href="https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak">Wiz Research (29 Jan 2025)</a> · <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune (23 Jul 2025)</a> · <a href="https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service">VentureBeat (19 Dec 2023)</a> · <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">Fortune (17 May 2024)</a> · <a href="https://oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild">Oligo Security (26 Mar 2024)</a> · <a href="https://openai.com/index/march-20-chatgpt-outage/">OpenAI (24 Mar 2023)</a> · <a href="https://arxiv.org/abs/1707.08945">Eykholt et al., Robust Physical-World Attacks (arXiv 1707.08945)</a> · <a href="https://www.anthropic.com/research/small-samples-poison">Anthropic research (9 Oct 2025)</a> · <a href="https://oecd.ai/en/incidents/2023-02-10-4440">OECD AI Incidents Monitor (Feb 2023)</a> · <a href="https://www.securityweek.com/echoleak-ai-attack-enabled-theft-of-sensitive-data-via-microsoft-365-copilot/">SecurityWeek (12 Jun 2025)</a></li>
     <li><b>Gap review v27 (retrieved 9 Dec 2026):</b> <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">OWASP Top 10 for LLM Applications 2026</a> · <a href="https://www.isc2.org/new-ai-certification">ISC2 AI certification page (pilot status)</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6">AI Act Art. 6</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51">Art. 51</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-75">Art. 75</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99">Art. 99</a> (AI Act Service Desk, consolidated text) · <a href="https://www.itwiki.kr/w/MITRE_ATLAS">ATLAS change log (summary)</a></li>
     <li><b>Gap review v33 (retrieved 20 Dec 2026):</b> <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">OpenAI Help Center, What are tokens</a> · <a href="https://arxiv.org/abs/2307.03172">Liu et al., Lost in the Middle (arXiv 2307.03172)</a> · <a href="https://aif360.readthedocs.io/en/stable/modules/algorithms.html">AI Fairness 360 documentation, algorithms</a> · <a href="https://arxiv.org/abs/1901.10002">Suresh and Guttag, sources of harm in the ML life cycle (arXiv 1901.10002)</a> · <a href="https://www.federalregister.gov/documents/2025/05/12/2025-08286/interpretive-rules-policy-statements-and-advisory-opinions-withdrawal">CFPB withdrawal notice, 90 FR 20084 (12 May 2025)</a> · <a href="https://www.law.cornell.edu/cfr/text/12/1002.9">Regulation B, 12 CFR 1002.9</a> · <a href="https://www.copyright.gov/newsnet/2025/1060.html">US Copyright Office, AI report Part 2 (29 Jan 2025)</a> · <a href="https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf">D.C. Circuit, No. 23-5233 (Mar 2025)</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5">AI Act Service Desk, Article 5</a> · <a href="https://cloudsecurityalliance.org/star/ai">CSA, STAR for AI</a> · <a href="https://www.fedramp.gov/">FedRAMP</a> · <a href="https://arxiv.org/abs/cs/0610105">Narayanan and Shmatikov (arXiv cs/0610105)</a> · <a href="https://arxiv.org/abs/2310.16787">Data Provenance Initiative (arXiv 2310.16787)</a> · <a href="https://arxiv.org/abs/2401.05566">Hubinger et al., Sleeper Agents (arXiv 2401.05566)</a> · <a href="https://www.nist.gov/cybersecurity/what-post-quantum-cryptography">NIST, What Is Post-Quantum Cryptography?</a> · <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST, first three post-quantum standards (13 Aug 2024)</a> · <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">NIST SP 800-88 Rev. 2, section 4.6 and Appendix C</a> · <a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html">RAND, Securing AI Model Weights (2024)</a> · <a href="https://www.ic3.gov/CSA/2025/250522.pdf">NSA, CISA et al., AI Data Security (May 2025)</a> · <a href="https://arxiv.org/abs/2310.03693">Qi et al. (arXiv 2310.03693)</a> · <a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development">NCSC, Guidelines for secure AI system development</a> · <a href="https://blog.trailofbits.com/2024/01/16/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/">Trail of Bits, LeftoverLocals (16 Jan 2024)</a> · <a href="https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/">Kubernetes documentation, Admission Control</a> · <a href="https://github.com/in-toto/attestation">in-toto Attestation Framework</a> · <a href="https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/">SPIFFE documentation, Concepts</a> · <a href="https://www.rfc-editor.org/rfc/rfc9470.html">RFC 9470, OAuth 2.0 Step Up Authentication Challenge</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">Microsoft Entra, Manage emergency access accounts</a> · <a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI semantic conventions</a> · <a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc">CISA, SSVC</a> · <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a> · <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE Book, Postmortem Culture</a> · <a href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic, Disrupting AI espionage (Nov 2025)</a> · <a href="https://www.anthropic.com/research/many-shot-jailbreaking">Anthropic, Many-shot jailbreaking (2024)</a> · <a href="https://arxiv.org/abs/2404.01833">Russinovich et al., Crescendo (arXiv 2404.01833)</a> · <a href="https://www.isc2.org/new-ai-certification">ISC2 AI security certification page, checked 20 Dec 2026</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/31649194/">Obermeyer et al., Science 2019 (PubMed)</a> · <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html">US Supreme Court docket 25-449 (Thaler)</a></li>
+    <li><b>Glossary v40 (31 Dec 2026):</b> no new definitions; it lists the abbreviations of v37 and the answers of 227 flashcards that explain a term, each with the source of its card.</li>
     <li><b>Abbreviations v37 (26 Dec 2026):</b> the full names and one-sentence descriptions in the boxes were written for this trainer by Claude (an AI) from general knowledge and were not checked one by one against a primary source.</li>
     <li><b>Quiz v36 (21 Dec 2026):</b> all scenario questions ask for the BEST, MOST suitable, FIRST or WORST option. The reasons for the wrong options and 24 new WORST questions were written for this trainer from general knowledge and were not checked one by one against a primary source.</li>
     <li><b>Guide corrections v36 (21 Dec 2026):</b> flash destruction checked against the <a href="https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf">NIST SP 800-88 Rev. 2 FAQ</a> (16 Jul 2026), AAL3 against the <a href="https://pages.nist.gov/800-63-4/sp800-63b/changelog">NIST SP 800-63B-4 change log</a>, OWASP editions against the <a href="https://github.com/GenAI-Security-Project/GenAI-LLM-Top10">OWASP repository</a>, and AI weaknesses against <a href="https://cwe.mitre.org/data/definitions/1446.html">CWE-1446</a>.</li>
@@ -924,6 +963,235 @@ XSS|Cross-site scripting|An attack that runs malicious script in another user's 
 ZTMM|Zero Trust Maturity Model|CISA's model for measuring progress towards zero trust.
 ZT|Zero trust|No user, device or service is trusted by default; every access request is verified.
 </script>
+<script type="text/plain" id="termdata">
+Supervised vs unsupervised vs reinforcement learning?|Supervised learning; Unsupervised learning; Reinforcement learning
+What is Retrieval-Augmented Generation (RAG) and its key security risk?|Retrieval-augmented generation
+What do LoRA and PEFT do?|Parameter-efficient fine-tuning
+Tokens, embeddings, context window: define each.|Token (text); Embedding; Context window
+Data drift vs concept drift?|Data drift; Concept drift
+What is model collapse?|Model collapse
+Prompt injection vs jailbreaking?|Prompt injection
+What is a jailbreak?|Jailbreak
+Direct vs indirect prompt injection?|Direct prompt injection; Indirect prompt injection
+Evasion vs poisoning?|Evasion attack
+Data poisoning vs model poisoning?|Data poisoning; Model poisoning
+Model inversion vs membership inference vs model extraction?|Model inversion; Membership inference; Model extraction
+What is regulatory contamination?|Regulatory contamination
+SBOM vs AIBOM?|AI bill of materials
+HITL vs HOTL?|Human-in-the-loop; Human-on-the-loop
+Data owner vs steward vs controller?|Data owner
+Information owner vs data steward vs data custodian?|Data steward; Data custodian
+Provenance vs lineage?|Data provenance; Data lineage
+Pseudonymisation vs anonymisation under GDPR?|Pseudonymisation; Anonymisation
+What does differential privacy guarantee?|Differential privacy
+What is a backdoor (trojan) in a model?|Backdoor (trojan)
+Watermarking vs fingerprinting?|Model watermarking; Model fingerprinting
+What is a model card?|Model card
+What is context-boundary validation?|Context-boundary validation
+RBAC vs ABAC vs PBAC?|Role-based access control; Attribute-based access control; Policy-based access control
+What is a pipeline gate in MLOps?|Pipeline gate
+What is an AI circuit breaker?|Circuit breaker
+What is an AI kill switch?|Kill switch
+What is adversarial training?|Adversarial training
+What is “Least-Agency” in the OWASP Agentic Top 10?|Least agency
+What is token passthrough in MCP and why is it forbidden?|Token passthrough
+What is state handle hijacking in MCP?|State handle hijacking
+What is Shadow Access (CSA)?|Shadow access
+What is AI alignment?|AI alignment
+What is catastrophic forgetting?|Catastrophic forgetting
+What is knowledge-augmented generation (KAG)?|Knowledge-augmented generation
+What is self-supervised learning?|Self-supervised learning
+What is a denial-of-wallet attack, and where are limits enforced?|Denial of wallet
+What is a hallucination (NIST: confabulation)?|Hallucination (confabulation)
+What is automation bias, and how is it reduced?|Automation bias
+What is the core idea of Zero Trust (NIST SP 800-207)?|Zero Trust
+What is a guardrail in an AI system?|Guardrail
+What is improper output handling (OWASP LLM05:2025, LLM10:2026)?|Improper output handling
+What is TEVV?|Test, evaluation, verification and validation
+What is shadow AI?|Shadow AI
+What is a conformity assessment under the EU AI Act?|Conformity assessment
+What is risk tolerance in the NIST AI RMF?|Risk tolerance
+What is a feedback loop in AI, and what is homogenisation?|Feedback loop; Homogenisation
+What is a substantial modification under the EU AI Act?|Substantial modification
+What is a deemed export?|Deemed export
+What is US fair use, and how is it decided?|Fair use
+What is a legal hold?|Legal hold
+What is the legitimate-interests test under the GDPR?|Legitimate-interests test
+What is a fourth party?|Fourth party
+What is a transitive dependency?|Transitive dependency
+What is a safe state for an AI system?|Safe state
+What is a planted-error test?|Planted-error test
+What is a structural competence gap?|Structural competence gap
+What is envelope encryption?|Envelope encryption
+What is purpose-based access control?|Purpose-based access control
+What is a model owner?|Model owner
+What does effective challenge mean in model risk management?|Effective challenge
+What is cyber supply chain risk management (C-SCRM)?|Cyber supply chain risk management
+Pedigree vs provenance?|Pedigree
+What is model namespace reuse?|Model namespace reuse
+What is in-context learning?|In-context learning
+What is format-preserving tokenisation?|Format-preserving tokenisation
+What are C2PA content credentials?|Content credentials
+What is champion/challenger gating?|Champion/challenger gating
+What is a non-human identity, and what does each need?|Non-human identity
+What is a reject-rate threshold for AI operations?|Reject-rate threshold
+What is a TTP register?|TTP register
+What does defence in depth mean for an LLM application?|Defence in depth
+What does secure by default mean for an AI serving platform?|Secure by default
+What is the difference between a playbook and a runbook?|Playbook; Runbook
+What is non-determinism in an LLM, and why does it matter for testing?|Non-determinism
+What does privacy by design mean for an AI architecture?|Privacy by design
+What is a context boundary in an LLM application?|Context boundary
+What is an agent harness?|Agent harness
+What is workload identity federation?|Workload identity federation
+What is over-delegation by an agent?|Over-delegation
+What is an execution boundary for an agent?|Execution boundary
+What is token accounting?|Token accounting
+What is a human override baseline?|Human override baseline
+What is a tabletop exercise for AI incidents?|Tabletop exercise
+What is configuration drift in AI operations?|Configuration drift
+What is a correlation rule for AI events?|Correlation rule
+What is a tool execution anomaly?|Tool execution anomaly
+What is model rollback as containment?|Model rollback
+What is attack kill chain reconstruction for AI?|Kill chain reconstruction
+What is a clean checkpoint?|Clean checkpoint
+What is an attribute inference attack?|Attribute inference
+What is a sponge example?|Sponge example
+What is a shadow deployment?|Shadow deployment
+What is a canary deployment?|Canary deployment
+Shadow vs blue/green deployment?|Blue/green deployment
+What is residual risk?|Residual risk
+What is a typed, scoped connector, and who holds the tool credential?|Typed, scoped connector
+Load shedding vs graceful degradation vs failover?|Load shedding; Graceful degradation; Failover
+What is a noisy neighbour on shared accelerators, and what prevents it?|Noisy neighbour
+What is verified accountability?|Verified accountability
+What is reward hacking in reinforcement learning?|Reward hacking
+What is a transfer attack against a model?|Transfer attack
+What is randomised smoothing?|Randomised smoothing
+What is chunking in a RAG pipeline, and why does chunk size matter?|Chunking
+What is a token budget in an LLM application?|Token budget
+What is time to first token (TTFT)?|Time to first token
+What does 'human in command' mean?|Human in command
+What is backpropagation?|Backpropagation
+What does gradient descent do in training?|Gradient descent
+What is instruction tuning?|Instruction tuning
+What is the KV cache in LLM inference?|KV cache
+What is benchmark contamination?|Benchmark contamination
+What is the dual-LLM pattern against prompt injection?|Dual-LLM pattern
+What is multi-turn escalation in jailbreaking?|Multi-turn escalation
+What is aggregation bias?|Aggregation bias
+What is intersectional bias?|Intersectional bias
+What is measurement bias?|Measurement bias
+What is the four-fifths rule?|Four-fifths rule
+What is an amnesty programme for shadow AI?|Amnesty programme (shadow AI)
+What is a system card?|System card
+What is the EU text and data mining (TDM) exception?|Text and data mining exception
+What is a transfer impact assessment (TIA)?|Transfer impact assessment
+What is split-view poisoning?|Split-view poisoning
+What is influence analysis (data attribution)?|Influence analysis (data attribution)
+What is data remanence on GPUs?|Data remanence
+What is a multi-instance GPU (MIG)?|Multi-instance GPU
+What is the plan-then-execute agent pattern?|Plan-then-execute pattern
+What is a zombie model?|Zombie model
+What is a compromise window in AI incident recovery?|Compromise window
+What are in-flight actions when an agent is stopped?|In-flight actions
+What is an attack tree?|Attack tree
+What is gradient masking?|Gradient masking
+What is purple teaming?|Purple teaming
+What is over-refusal?|Over-refusal
+What is the 'lost in the middle' effect?|Lost in the middle
+What is a SOC 2 bridge (gap) letter?|Bridge letter (SOC 2)
+What is 'harvest now, decrypt later'?|Harvest now, decrypt later
+What is an in-toto attestation?|Attestation (in-toto)
+What is step-up authentication, and how does OAuth support it?|Step-up authentication
+What is a blameless post-incident review?|Blameless post-incident review
+What is many-shot jailbreaking?|Many-shot jailbreaking
+What is the Crescendo attack?|Crescendo attack
+Model card vs datasheet?|Datasheet
+Policy engine vs policy administrator vs policy enforcement point?|Policy engine; Policy administrator; Policy enforcement point
+Policy decision point vs policy enforcement point?|Policy decision point
+Discriminative vs generative model?|Discriminative model; Generative model
+Individual vs group fairness?|Individual fairness; Group fairness
+AI safety vs AI security?|AI safety; AI security
+Data drift vs concept drift vs prediction drift?|Prediction drift
+Predictive vs generative AI?|Predictive AI; Generative AI
+Narrow vs general AI?|Narrow AI; General AI
+Foundation model vs multimodal model?|Foundation model; Multimodal model
+Zero-shot vs few-shot prompting?|Zero-shot prompting; Few-shot prompting
+Stemming vs lemmatisation?|Stemming; Lemmatisation
+Sentiment analysis vs intent classification?|Sentiment analysis; Intent classification
+Precision vs recall vs false positive rate?|Precision; Recall; False positive rate
+F1 score vs AUC?|F1 score
+Structured vs semi-structured vs unstructured data?|Structured data; Semi-structured data; Unstructured data
+Direct identifier vs quasi-identifier?|Direct identifier; Quasi-identifier
+Tokenisation vs masking?|Tokenisation (data protection); Masking
+Authentication vs authorisation?|Authentication; Authorisation
+Data exfiltration vs model extraction?|Data exfiltration
+Label flipping vs backdoor poisoning?|Label flipping
+Label flipping vs clean-label poisoning?|Clean-label poisoning
+Transparency vs explainability vs interpretability?|Transparency; Explainability; Interpretability
+Verification vs validation?|Verification; Validation
+Regression vs adversarial testing vs formal verification?|Regression testing; Adversarial testing; Formal verification
+EU AI Act: provider vs deployer?|Provider (EU AI Act); Deployer (EU AI Act)
+GDPR controller vs processor?|Controller (GDPR); Processor (GDPR)
+Policy vs standard vs procedure vs guideline?|Policy; Standard; Procedure; Guideline
+Accountable vs responsible?|Accountable; Responsible
+Disparate treatment vs disparate impact?|Disparate treatment; Disparate impact
+Demographic parity vs equal opportunity vs equalised odds?|Demographic parity; Equal opportunity; Equalised odds
+Global vs local vs counterfactual explanation?|Global explanation; Local explanation; Counterfactual explanation
+Mitigate vs avoid vs transfer vs accept?|Risk mitigation; Risk avoidance; Risk transfer; Risk acceptance
+Intervention vs override vs sign-off authority?|Intervention; Override; Sign-off authority
+Watermark vs provenance metadata vs fingerprint?|Watermark (content); Provenance metadata
+Leading vs lagging indicator, and what is a near miss?|Leading indicator; Lagging indicator; Near miss
+System owner vs information owner?|System owner
+Data residency vs sovereignty vs localisation?|Data residency; Data sovereignty; Data localisation
+What does a chain of custody record?|Chain of custody
+Archive vs backup?|Archive; Backup
+PCI DSS masking vs truncation?|Truncation (card data)
+What do epsilon and the privacy budget mean, and local vs central DP?|Privacy budget
+Exact vs approximate machine unlearning?|Machine unlearning
+Integrity vs authenticity?|Integrity; Authenticity
+Availability vs targeted poisoning?|Availability poisoning; Targeted poisoning
+Training data extraction vs data reconstruction?|Training data extraction; Data reconstruction
+Shadow data vs over-entitlement?|Shadow data; Over-entitlement
+Cryptoperiod; rekeying vs key update?|Cryptoperiod; Rekeying
+Model extraction vs distillation?|Distillation
+Rate limit vs quota, and what else should be limited for LLMs?|Rate limit; Quota
+Datasheet vs data card?|Data card
+Transparency log vs attestation vs SLSA provenance?|Transparency log
+Network segmentation vs sandbox: where does each sit?|Network segmentation; Sandbox
+Redaction vs sanitisation of model input?|Redaction; Input sanitisation
+Authentication vs non-repudiation?|Non-repudiation
+SSO vs federation?|Federation
+Rotation vs revocation of a credential?|Credential rotation; Credential revocation
+How does a hash chain protect logs?|Hash chain
+Automated alert triage vs threat hunting?|Alert triage; Threat hunting
+Threat register vs risk register vs vulnerability register?|Threat register; Risk register; Vulnerability register
+Root cause vs trigger?|Root cause
+RTO vs RPO?|Recovery time objective; Recovery point objective
+Denial of AI service vs cost harvesting?|Cost harvesting
+What do quantisation and QLoRA do?|Quantisation
+BYOK vs HYOK?|Bring your own key; Hold your own key
+Bearer token vs sender-constrained token?|Bearer token; Sender-constrained token
+Canary token vs honeytoken: how are the terms used?|Canary token; Honeytoken
+Five whys vs fishbone diagram in root cause analysis?|Five whys; Fishbone diagram
+A/B test vs feature flag for an AI release?|A/B test; Feature flag
+What are the three root causes of excessive agency (OWASP LLM06:2025, LLM03:2026)?|Excessive agency
+ASI02 Tool Misuse and Exploitation: what is the risk?|Tool misuse
+ASI08 Cascading Failures: what is the risk?|Cascading failures
+ASI10 Rogue Agents: what is the risk?|Rogue agent
+LLM07 System Prompt Leakage: what is the risk?|System prompt leakage
+ATLAS technique: AI Supply Chain Rug Pull. What does it describe?|Rug pull (AI supply chain)
+ATLAS technique: AI Agent Tool Poisoning. What does it describe?|Tool poisoning
+NIST adversarial ML taxonomy: Energy-latency attack?|Energy-latency attack
+NIST adversarial ML taxonomy: Property inference?|Property inference
+NIST adversarial ML taxonomy: Prompt extraction?|Prompt extraction
+NIST adversarial ML taxonomy: Attacker knowledge?|White-box attack; Gray-box attack; Black-box attack
+Why use federated learning?|Federated learning
+How is k-anonymity achieved, and what is its weakness?|k-anonymity
+What do confidential computing and remote attestation provide?|Confidential computing; Remote attestation
+How does the confused deputy attack work against an MCP proxy server?|Confused deputy (MCP)
+</script>
 <script>
 /* ---------- Data ---------- */
 const DOMS = [
@@ -1120,7 +1388,7 @@ const domOf=id=>DOMS.find(d=>d.id===id);
 /* ---------- Abbreviations ----------
    #glossdata: one line per meaning, abbreviation|full name|one sentence|context. The optional context is a regular expression on the text
    around the abbreviation; the first line that fits is used, so lines with a context come first. gloss(el) marks the abbreviations in el. */
-const {gloss,glossHide}=(()=>{
+const {gloss,glossHide,abbrs:ABBRS}=(()=>{
   const M=new Map();
   $("glossdata").textContent.trim().split("\n").forEach(l=>{const [k,full,text,...cx]=l.trim().split("|"); if(!M.has(k)) M.set(k,[]); M.get(k).push({full,text,cx:cx.length?new RegExp(cx.join("|")):null})});
   const keys=[...M.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
@@ -1170,7 +1438,8 @@ const {gloss,glossHide}=(()=>{
   /* Tab can scroll the page: a box opened by keyboard moves along instead of closing */
   const moved=()=>{if(cur&&cur===document.activeElement) place(); else hide()};
   document.addEventListener("scroll",moved,true); addEventListener("resize",moved);
-  return {gloss,glossHide:hide};
+  const abbrs=[...new Map([...M].flatMap(([k,v])=>v.map(d=>[(k+"|"+d.full).toLowerCase(),{k,full:d.full,text:d.text}]))).values()];   /* each meaning once, for the glossary */
+  return {gloss,glossHide:hide,abbrs};
 })();
 
 function buildRail(){
@@ -1207,6 +1476,13 @@ function rebuild(keepPos){
   if(idx>=order.length) idx=Math.max(0,order.length-1);
   buildRail(); render();
 }
+/* Source line of a card, on the card and in the glossary */
+const CSA_SRC=new Set(["maestro","aicm","llmtax","mrm","mlops","coresec","shadow"]);
+const SRCN={pub:"linked with the answer, checked 20 Dec 2026",case:"Case summary written for this trainer from the source linked below",omnibus:"Regulation (EU) 2026/1744 (nicfab summary)",omb:"OMB M-25-21 (Mintz summary, Apr 2025)",own:"Written for this trainer",owasp26:"OWASP Top 10 for LLM Applications 2026 (genai.owasp.org, checked 9 Dec 2026)",aiact:"EU AI Act, AI Act Service Desk consolidated text (27 Jul 2026), checked 9 Dec 2026",isc2ai:"ISC2 AI security certification page, checked 9 Dec 2026",atlasrn:"MITRE ATLAS change log (secondary summary), checked 9 Dec 2026",nsacisa:"NSA, CISA et al., Deploying AI Systems Securely (Apr 2024)",aids:"NSA, CISA et al., AI Data Security (May 2025)",sp80088:"NIST SP 800-88 Rev. 2 (Sep 2025)",occ:"OCC Bulletin 2026-13 (Apr 2026)",hipaa:"Fierce Healthcare on the HIPAA Security Rule timeline (2026)",atlas:"MITRE ATLAS "+SRC.meta.atlas.ver+" data (Apache-2.0)",llm:"OWASP Top 10 for LLM Applications v2025, Nov 2024 (CC BY-SA 4.0)",agentic:"OWASP Top 10 for Agentic Applications 2026, official PDF (CC BY-SA 4.0)",aml2:"NIST AI 100-2e2025, full text",ir8596:"NIST IR 8596 iprd (Dec 2025 draft), full text",rmf:"NIST AI 100-1 (AI RMF 1.0)",g600:"NIST AI 600-1 GenAI Profile",aml:"NIST AI 100-2e2025",maestro:"CSA MAESTRO (Feb 2025)",aicm:"CSA AI Controls Matrix",llmtax:"CSA LLM Threats Taxonomy (Jun 2024)",mcp:"Model Context Protocol docs (2026-07-28)",mrm:"CSA AI Model Risk Management Framework",datasheets:"Microsoft Research – Datasheets for Datasets",mlops:"CSA Machine Learning Ops Overview",coresec:"CSA AI Org. Responsibilities – Core Security",zta:"NIST SP 800-207",shadow:"CSA Confronting Shadow Access Risks",gao:"GAO-21-519SP",dhs:"DHS AI Roles & Responsibilities Framework (Nov 2024)",nydfs:"NYDFS industry letter, 16 Oct 2024",iso23894:"ISO/IEC 23894:2023 catalogue page",};
+function provOf(c){
+  const prov=c.p==="g"?(c.src==="aicm"?"Domain name from CCM convention, not confirmed in a retrieved AICM source":"General knowledge, not from a cited source"):c.p==="o"?"Source: ISC2 exam outline / AI certification page":"Source: "+(SRCN[c.src]||"public framework (see Sources below)");
+  return prov+(CSA_SRC.has(c.src)?" · © Cloud Security Alliance; summarised to explain the CSA publication, non-commercial use only (CSA terms of use)":"");
+}
 function render(){
   const host=$("cardHost");
   const pool=CARDS.filter(c=>filter==="all"||c.d===filter);
@@ -1221,9 +1497,6 @@ function render(){
   }
   const c=CARDS.find(x=>x.id===order[idx]); const d=domOf(c.d);
   $("pos").textContent=`Card ${idx+1} of ${order.length}`;
-  const CSA_SRC=new Set(["maestro","aicm","llmtax","mrm","mlops","coresec","shadow"]);
-  const SRCN={pub:"linked with the answer, checked 20 Dec 2026",case:"Case summary written for this trainer from the source linked below",omnibus:"Regulation (EU) 2026/1744 (nicfab summary)",omb:"OMB M-25-21 (Mintz summary, Apr 2025)",own:"Written for this trainer",owasp26:"OWASP Top 10 for LLM Applications 2026 (genai.owasp.org, checked 9 Dec 2026)",aiact:"EU AI Act, AI Act Service Desk consolidated text (27 Jul 2026), checked 9 Dec 2026",isc2ai:"ISC2 AI security certification page, checked 9 Dec 2026",atlasrn:"MITRE ATLAS change log (secondary summary), checked 9 Dec 2026",nsacisa:"NSA, CISA et al., Deploying AI Systems Securely (Apr 2024)",aids:"NSA, CISA et al., AI Data Security (May 2025)",sp80088:"NIST SP 800-88 Rev. 2 (Sep 2025)",occ:"OCC Bulletin 2026-13 (Apr 2026)",hipaa:"Fierce Healthcare on the HIPAA Security Rule timeline (2026)",atlas:"MITRE ATLAS "+SRC.meta.atlas.ver+" data (Apache-2.0)",llm:"OWASP Top 10 for LLM Applications v2025, Nov 2024 (CC BY-SA 4.0)",agentic:"OWASP Top 10 for Agentic Applications 2026, official PDF (CC BY-SA 4.0)",aml2:"NIST AI 100-2e2025, full text",ir8596:"NIST IR 8596 iprd (Dec 2025 draft), full text",rmf:"NIST AI 100-1 (AI RMF 1.0)",g600:"NIST AI 600-1 GenAI Profile",aml:"NIST AI 100-2e2025",maestro:"CSA MAESTRO (Feb 2025)",aicm:"CSA AI Controls Matrix",llmtax:"CSA LLM Threats Taxonomy (Jun 2024)",mcp:"Model Context Protocol docs (2026-07-28)",mrm:"CSA AI Model Risk Management Framework",datasheets:"Microsoft Research – Datasheets for Datasets",mlops:"CSA Machine Learning Ops Overview",coresec:"CSA AI Org. Responsibilities – Core Security",zta:"NIST SP 800-207",shadow:"CSA Confronting Shadow Access Risks",gao:"GAO-21-519SP",dhs:"DHS AI Roles & Responsibilities Framework (Nov 2024)",nydfs:"NYDFS industry letter, 16 Oct 2024",iso23894:"ISO/IEC 23894:2023 catalogue page",};
-  const prov=c.p==="g"?(c.src==="aicm"?"Domain name from CCM convention, not confirmed in a retrieved AICM source":"General knowledge, not from a cited source"):c.p==="o"?"Source: ISC2 exam outline / AI certification page":"Source: "+(SRCN[c.src]||"public framework (see Sources below)");
   host.innerHTML=`<div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, press to flip">
     <div class="inner">
       <div class="face front">
@@ -1234,7 +1507,7 @@ function render(){
       <div class="face back">
         <div class="tag"><span class="dom" style="background:var(${d.c})">${d.name}</span><span>${c.ref}</span></div>
         <div class="a">${c.a}</div>
-        <div class="prov ${c.p==='g'?'gk':''}">${prov}${CSA_SRC.has(c.src)?" · © Cloud Security Alliance; summarised to explain the CSA publication, non-commercial use only (CSA terms of use)":""}</div>
+        <div class="prov ${c.p==='g'?'gk':''}">${provOf(c)}</div>
       </div>
     </div></div>`;
   /* Cards that ask what an abbreviation stands for show no box on the question side */
@@ -1407,6 +1680,14 @@ document.addEventListener("visibilitychange",autoSchedule);
 $("again").onclick=()=>mark(false); $("got").onclick=()=>mark(true);
 $("shuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]} idx=0; render()};
 $("unknownOnly").onclick=e=>{unknownOnly=!unknownOnly; e.currentTarget.setAttribute("aria-pressed",unknownOnly); e.currentTarget.classList.toggle("primary",unknownOnly); rebuild(false)};
+/* All cards again, without search or filters */
+function clearCards(){clearTimeout(qT); filter="all"; subF=""; qF=""; unknownOnly=false; $("q").value=""; const u=$("unknownOnly"); u.setAttribute("aria-pressed","false"); u.classList.remove("primary")}
+/* Open one card in its deck, from the quiz or the glossary */
+function openCard(c){
+  clearCards(); filter=c.d; buildSub(); rebuild(false); const k=order.indexOf(c.id); if(k>=0){idx=k; render()}
+  showCards();
+}
+function showCards(){location.hash="#cards"; toTop=true; route(); const c=$("card"); if(c){c.focus({preventScroll:true}); panelTop(c)}}
 let resetArm=false;
 $("reset").onclick=e=>{
   const b=e.currentTarget;
@@ -1948,13 +2229,6 @@ const QZ=(()=>{
     $q("qzNew").onclick=renderSetup;
     renderStats();
   }
-  function openCard(c){
-    filter=c.d; subF=""; qF=""; unknownOnly=false; $("q").value="";
-    const u=$("unknownOnly"); u.setAttribute("aria-pressed","false"); u.classList.remove("primary");
-    buildSub(); rebuild(false); const k=order.indexOf(c.id); if(k>=0){idx=k; render()}
-    location.hash="#cards";
-  }
-
   /* Stats */
   function renderStats(){
     const rows=["1","2","3","4","5","6"].map(d=>{
@@ -2420,22 +2694,138 @@ const GD=(()=>{
   return {route,merge,has:id=>IX.has(id),clipNote,quiet:readStop,L,questions,state:st,get G(){return G}};
 })();
 
+/* ---------- Glossary ----------
+   Two sources: the abbreviations of #glossdata, and #termdata with one line per flashcard that explains a term, question of the card|term; term.
+   A term shows the answer of its card, so a corrected card also corrects the glossary. */
+const GL=(()=>{
+  /* Upper and lower case, accents, hyphens and the common differences between British and American spelling make no difference */
+  const flat=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/z/g,"s").replace(/ense(s?)\b/g,"ence$1").replace(/our/g,"or").replace(/([aeiou])(l|m)\2/g,"$1$2")
+    .replace(/\bprograme\b/g,"program").replace(/artef/g,"artif").replace(/ogue\b/g,"og").replace(/tre\b/g,"ter").replace(/\bgrey/g,"gray").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const tight=s=>flat(s).replace(/ /g,""), plain=h=>{const d=document.createElement("div"); d.innerHTML=h.replace(/</g," <"); return d.textContent};
+  let E=null, abb=null, words=null, y=0, from=null;
+  function build(){
+    const byQ=new Map(CARDS.map(c=>[c.q,c]));
+    E=ABBRS.map(a=>({kind:"a",name:a.k,full:a.full,text:a.text}));
+    $("termdata").textContent.trim().split("\n").forEach(l=>{
+      const [q,names]=l.trim().split("|"), c=byQ.get(q); if(!c){console.warn("Glossary: no card for",q); return}
+      names.split("; ").forEach(n=>E.push({kind:"t",name:n,full:"",text:c.q+" "+c.a,c}));
+    });
+    abb=new Set(ABBRS.map(a=>tight(a.k)));
+    E.forEach(e=>{
+      e.low=e.name.toLowerCase(); e.raw=" "+e.low+" "+e.full.toLowerCase(); e.names=[e.name,e.full].filter(Boolean).map(flat); e.tight=tight(e.name); e.hn=" "+e.names.join(" "); e.ht=" "+flat(e.c?plain(e.text):e.text);
+      const f=flat(e.name).charAt(0); e.letter=/^z/i.test(e.name)?"Z":/[a-z]/.test(f)?f.toUpperCase():"#";
+      const el=e.el=document.createElement("div"), dt=document.createElement("dt"), dd=document.createElement("dd"); el.className="gl-e"; dt.textContent=e.name; el.append(dt,dd);
+      if(e.kind==="a"){const s=document.createElement("span"); s.textContent=e.full; dt.append(" ",s); dd.textContent=e.text}
+      else{
+        dd.innerHTML=`<div class="a">${e.c.a}</div><p class="gl-src">Flashcard: <button type="button" class="link">${e.c.q}</button><br>${provOf(e.c)}</p>`;
+        dd.querySelector("button").onclick=ev=>{from=ev.currentTarget; openCard(e.c)};
+      }
+      gloss(dd.querySelector(".a")||dd);
+    });
+    words=new Set(E.flatMap(e=>e.hn.split(" ")));
+    const co=new Intl.Collator("en",{numeric:true,sensitivity:"base"}); E.sort((a,b)=>co.compare(a.name,b.name)||co.compare(a.full,b.full));
+  }
+  /* 0 the name itself, 1 and 2 start of the name, 3 words of the name, 4 inside the name, 5 only in the description, -1 no match */
+  function rank(e,q){
+    const tq=q.replace(/ /g,""), ws=q.split(" ");
+    if(e.names.includes(q)||e.tight===tq) return 0;
+    if(e.tight.startsWith(tq)) return 1;
+    if(e.names.some(n=>n.startsWith(q))) return 2;
+    if(!ws.some(w=>w.length>1)) return -1;   /* single letters would match almost everything */
+    if(ws.every(w=>e.hn.includes(" "+w))) return 3;
+    if(e.tight.includes(tq)||(tq.length>3&&e.hn.includes(tq))) return 4;
+    return ws.every(w=>e.ht.includes(" "+w)||e.hn.includes(" "+w))?5:-1;
+  }
+  /* A plural also finds the singular. Short words lose the s only if a known word is left (LLMs, gaps); bias is a word of its own and not the plural of BIA */
+  const single=w=>{
+    if(!/[^s]s$/.test(w)) return w;
+    const s=w.slice(0,-1);
+    if(abb.has(s)||w.length<5) return words.has(s)&&!words.has(w)?s:w;
+    return w.replace(/(ies|es|s)$/,"");
+  };
+  function find(pool,raw){
+    const q=flat(raw), low=raw.toLowerCase(), sq=flat(raw.replace(/zs\b/gi,"z")).split(" ").map(single).join(" "), cut=q.replace(/ att(a(c(ks?)?)?)?$/,""); if(!q) return [];
+    if(low.length===1) return pool.filter(e=>e.low.startsWith(low));
+    return pool.map(e=>{
+      const a=rank(e,q), b=sq===q?-1:rank(e,sq); let r=a<0?b:b<0?a:Math.min(a,b);
+      if(cut!==q){const c=rank(e,cut); if(c>=0&&c<4) r=r<0?c+.5:Math.min(r,c+.5)}   /* "model inversion attack" also finds Model inversion */
+      if(e.raw.includes(" "+low)) r=r<0?3:Math.min(r,3);   /* half-typed words such as neighbou */
+      if((r>=1&&r<3)&&!e.low.startsWith(low)) r+=.5;   /* z and s count as the same letter, but the one typed comes first */
+      return [r,e];
+    }).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  }
+  function draw(){
+    glossHide();
+    const raw=$("glQ").value.trim(), kind=$("glKind").value, pool=E.filter(e=>!kind||e.kind===kind), box=$("glList"), az=$("glAz");
+    const dl=es=>{const d=document.createElement("dl"); d.append(...es.map(e=>e.el)); return d};
+    box.replaceChildren(); az.replaceChildren(); az.hidden=!!raw;
+    if(!raw){
+      const by=new Map(); pool.forEach(e=>{if(!by.has(e.letter)) by.set(e.letter,[]); by.get(e.letter).push(e)});
+      by.forEach((es,l)=>{
+        const h=document.createElement("h3"), b=document.createElement("button"); h.textContent=l; h.tabIndex=-1; box.append(h,dl(es));
+        b.type="button"; b.textContent=l; b.setAttribute("aria-label","Go to "+(l==="#"?"numbers":l)); az.append(b);
+        b.onclick=()=>{h.focus({preventScroll:true}); scrollTo(0,scrollY+h.getBoundingClientRect().top-(getComputedStyle(document.querySelector(".gl-bar")).position==="sticky"?document.querySelector(".gl-bar").offsetHeight:0)-document.querySelector("header").getBoundingClientRect().bottom-10)};
+      });
+      const n=k=>new Set(pool.filter(e=>e.kind===k).map(e=>e.low)).size;   /* an abbreviation with two meanings counts once */
+      $("glN").textContent=[kind!=="t"&&n("a")+" abbreviations",kind!=="a"&&n("t")+" terms"].filter(Boolean).join(" · "); return;
+    }
+    const hits=find(pool,raw);
+    $("glN").textContent=hits.length?hits.length+(hits.length===1?" match":" matches"):"No matches";
+    if(hits.length) box.append(dl(hits));
+    const d=document.createElement("div"), p=document.createElement("span"), b=document.createElement("button"); d.className="done gl-more"; b.type="button"; b.textContent="Search all flashcards for “"+raw+"”";
+    p.textContent=hits.length?"Not what you were looking for? The flashcards cover more than the glossary.":kind?"Nothing in this selection matches the search. Try “Abbreviations and terms”.":"The glossary has no entry for this search.";
+    b.onclick=()=>{from=b; clearCards(); qF=raw; $("q").value=raw; buildSub(); rebuild(false); showCards()};
+    d.append(p,b); box.append(d);
+  }
+  /* After a new search the results start at the top, also when the page was scrolled down */
+  function search(){draw(); if($("view-glossary").hidden) return; const top=$("view-glossary").getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-12; if(scrollY>top) scrollTo(0,Math.max(0,top))}
+  let t=0; const now=()=>{clearTimeout(t); search()};
+  $("glQ").addEventListener("input",()=>{clearTimeout(t); t=setTimeout(search,120)});
+  $("glKind").onchange=now;
+  document.addEventListener("keydown",e=>{
+    if($("view-glossary").hidden||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.target.id==="glQ"&&e.key==="Escape"){e.preventDefault(); if(e.target.value){e.target.value=""; now()} else e.target.blur()}
+    else if(e.key==="/"&&!e.target.closest("input,textarea,select")){e.preventDefault(); $("glQ").focus(); $("glQ").select()}
+  });
+  /* Leaving remembers the place in the list; coming back restores it, and the focus on the link that was used.
+     With Back and Forward the browser scrolls before hashchange, so the place is taken at popstate. */
+  let kept=false;
+  addEventListener("popstate",()=>{if(!$("view-glossary").hidden&&location.hash!=="#glossary"){y=scrollY; kept=true}});
+  return {
+    open(){
+      if(!E){build(); draw()} kept=false; setHdr(); scrollTo(0,y);
+      if(from&&from.isConnected){from.focus({preventScroll:true}); const r=from.getBoundingClientRect(), bar=document.querySelector(".gl-bar"), top=(getComputedStyle(bar).position==="sticky"?bar:document.querySelector("header")).getBoundingClientRect().bottom; if(r.top<top||r.bottom>innerHeight) from.scrollIntoView({block:"center"})}   /* the window may have a new width */
+      from=null;
+    },
+    leave(){if(!kept) y=scrollY; kept=false}
+  };
+})();
+
 /* ---------- Routing ---------- */
-let mapDrawn=false;
+let mapDrawn=false, toTop=false;
+/* A link opens the next view at its top; Back and Forward keep the position the browser restores */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&a.hash!==location.hash) toTop=true},true);
 function route(){
-  const v=location.hash==="#map"?"map":location.hash==="#quiz"?"quiz":/^#guide(\/|$)/.test(location.hash)?"guide":"cards";
-  $("view-cards").hidden=v!=="cards"; $("view-guide").hidden=v!=="guide"; $("view-map").hidden=v!=="map"; $("view-quiz").hidden=v!=="quiz";
+  const v=location.hash==="#map"?"map":location.hash==="#quiz"?"quiz":location.hash==="#glossary"?"glossary":/^#guide(\/|$)/.test(location.hash)?"guide":"cards";
+  const was=!$("view-glossary").hidden, left=was&&v!=="glossary"; if(left) GL.leave();
+  $("view-cards").hidden=v!=="cards"; $("view-guide").hidden=v!=="guide"; $("view-map").hidden=v!=="map"; $("view-quiz").hidden=v!=="quiz"; $("view-glossary").hidden=v!=="glossary";
   $("tab-cards").setAttribute("aria-current",v==="cards"?"page":"false");
   $("tab-map").setAttribute("aria-current",v==="map"?"page":"false");
   $("tab-quiz").setAttribute("aria-current",v==="quiz"?"page":"false");
   $("tab-guide").setAttribute("aria-current",v==="guide"?"page":"false");
+  $("tab-glossary").setAttribute("aria-current",v==="glossary"?"page":"false");
+  if(v!=="glossary") glossHide(); else if(!was) GL.open();
+  if(left&&toTop) scrollTo(0,0);
+  toTop=false;
   if(v==="guide") GD.route(location.hash); else GD.quiet();
   if(v==="map"&&!mapDrawn){mapDrawn=true; drawMap()}
 }
 window.addEventListener("hashchange",route);
 window.addEventListener("hashchange",()=>autoSchedule());
-const setHdr=()=>document.documentElement.style.setProperty("--hdr",document.querySelector("header").offsetHeight+"px");
-setHdr(); addEventListener("resize",setHdr);
+/* Heights of what sticks to the top: the header, and the glossary search bar (0 where it scrolls away) */
+const setHdr=()=>{const s=document.documentElement.style, b=document.querySelector(".gl-bar"), h=document.querySelector("header").offsetHeight; b.classList.toggle("flow",h+b.offsetHeight>innerHeight*.6);   /* very large text: leave room for the list */
+  s.setProperty("--hdr",h+"px"); s.setProperty("--glb",(getComputedStyle(b).position==="sticky"?b.offsetHeight:0)+"px")};
+setHdr(); addEventListener("resize",setHdr); if(window.ResizeObserver){const o=new ResizeObserver(setHdr); o.observe(document.querySelector("header")); o.observe(document.querySelector(".gl-bar"))}   /* a scrollbar can wrap the header without a resize */
 rebuild(false); route();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{if(mapDrawn)drawMap()});
 </script>
